@@ -20,7 +20,7 @@ This file documents the **structure of a digital product**: which screens exist,
 ## 1. Sitemap
 
 - **Version**: 1.0
-- **Owner**: Grupo 1 (Nelson Delicado, Marta Casal, Ellen Dámasio, Susana Martins)
+- **Owner**: Grupo 1 (Nelson Delicado, Marta Casal, Ellen Damazio, Susana Martins)
 - **Last updated**: 2026-11-07
 - **Entry Point (where a new user lands first)**: ATIVAR
 

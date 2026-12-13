@@ -14,7 +14,7 @@ This file documents **what the product must do and the rules it must follow**. S
 **Fontes**: página Notion "MICRO SEGUROS" (Conceito v3, Personas), definição do projeto PULSE (métricas e âmbito), wireframes do grupo (A01 a A07, C01 a C10). As personas do projeto são **sintéticas** (hipóteses do grupo, não dados de campo); nada nesta spec deve ser lido como validado com utilizadores.
 
 - **Version**: 1.0
-- **Owner**: Grupo 1 (Nelson Delicado, Marta Casal, Ellen Dámasio, Susana Martins)
+- **Owner**: Grupo 1 (Nelson Delicado, Marta Casal, Ellen Damazio, Susana Martins)
 - **Last updated**: 2026-11-07
 - **Linked IA Sitemap**: `Baseline/InformationArchSpec.md`
 
