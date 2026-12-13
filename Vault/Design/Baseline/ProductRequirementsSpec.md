@@ -11,7 +11,7 @@ This file documents **what the product must do and the rules it must follow**. S
 3. Skip section 5 and every rule tagged `ai` in section 7 if section 2 says the product has no AI features.
 4. When auditing, use section 7 and follow the reporting format in section 8.
 
-**Fontes**: página Notion "MICRO SEGUROS" (Conceito v3, Personas), definição do projeto Pulso (métricas e âmbito), wireframes do grupo (A01 a A07, C01 a C10). As personas do projeto são **sintéticas** (hipóteses do grupo, não dados de campo); nada nesta spec deve ser lido como validado com utilizadores.
+**Fontes**: página Notion "MICRO SEGUROS" (Conceito v3, Personas), definição do projeto PULSE (métricas e âmbito), wireframes do grupo (A01 a A07, C01 a C10). As personas do projeto são **sintéticas** (hipóteses do grupo, não dados de campo); nada nesta spec deve ser lido como validado com utilizadores.
 
 - **Version**: 1.0
 - **Owner**: Grupo 1 (Nelson Delicado, Marta Casal, Ellen Dámasio, Susana Martins)
@@ -22,7 +22,7 @@ This file documents **what the product must do and the rules it must follow**. S
 
 ## 1. Problem and Goal
 
-- **Product Name**: Pulso
+- **Product Name**: PULSE
 - **Problem (the friction users have today)**: Quem pratica atividade física por conta própria, ao ar livre e de forma irregular (uma corrida no parque, uma tarde de surf, uma volta de bicicleta) não tem seguro para esses momentos. O seguro desportivo obrigatório (DL 10/2009) só cobre federados, utilizadores de instalações abertas ao público e participantes de provas; o seguro do ginásio só vale dentro do ginásio. Os produtos de acidentes pessoais em Portugal são anuais ou mensais, não encaixam numa prática irregular e muitas vezes espontânea, e por isso as pessoas decidem que não compensa e ficam descobertas, contando com o SNS. Muitas acham, sem saber, que já estão cobertas pelo ginásio, pelo cartão bancário ou pelo seguro da empresa.
 - **Goal (what the user wants to achieve, and how the product helps)**: Ficar coberto só durante a atividade, em poucos toques: dizer o que vai fazer, onde e por quanto tempo, ver para que fica coberto, o que fica de fora, quanto custa e porquê, e saber o que fazer se se magoar. A IA prepara e explica a proposta; a pessoa decide e confirma. Se algo acontecer, um assistente faz a triagem e passa a uma pessoa da equipa.
 - **Target Users (role, expertise level, how much data they handle)**: Praticantes ocasionais de atividade física ao ar livre, 18 a 40 anos, a viver ou de passagem em Portugal, não federados na modalidade que vão praticar. Literacia digital variável (de muito alta a média); usam a app no telemóvel, muitas vezes pouco antes de sair. Inclui pessoas com deficiência que praticam desporto adaptado. Lidam com pouca informação: uma sessão de cada vez. Personas de trabalho (sintéticas): Tiago, 31, surf e corrida, decide 1 a 3 h antes; Joana, 36, handbike e canoagem adaptada, teme ser recusada ou pagar mais; Rita, 42, BTT e trail com o filho (fora do corte de idade atual, mantida como referência). Anti-persona: Maria, 64, caminhada em grupo, não compra pelo telemóvel.
@@ -44,12 +44,12 @@ This file documents **what the product must do and the rules it must follow**. S
 
 | Object | What It Is | Key Fields Users See | Who Can Change It |
 | --- | --- | --- | --- |
-| Atividade | Uma atividade do catálogo, com nível de intensidade 1 a 4 | Nome, nível («nível 2, moderada»), se inclui equipamento | Equipa Pulso (catálogo); o utilizador escolhe |
+| Atividade | Uma atividade do catálogo, com nível de intensidade 1 a 4 | Nome, nível («nível 2, moderada»), se inclui equipamento | Equipa PULSE (catálogo); o utilizador escolhe |
 | Proposta | O que a IA prepara para uma atividade, local e duração | Atividade, local, horário, o que cobre (com limites [VALOR]), o que não cobre, preço, fatores do preço, validade | Gerada pela IA; o utilizador altera as escolhas que lhe dão origem |
 | Sessão | Uma cobertura paga, com início e fim | Estado (ativa, terminada), atividade, local, início, fim, tempo restante, valor pago | Utilizador (prolongar, parar); termina sozinha no fim |
 | Pagamento | O pagamento de uma sessão ou de um prolongamento | Meio (MB WAY, cartão ···· [0000]), valor, estado | Utilizador |
 | Conversa | A conversa com o assistente ou com uma pessoa | Mensagens, rótulo de quem escreveu, hora, fonte das respostas | Utilizador e equipa; o assistente escreve mas não apaga |
-| Pedido de ajuda | O resumo de um acidente passado à equipa | N.º [REF], sessão, o que aconteceu, onde se magoou, se foi visto por médico, fotos e documentos | Utilizador (antes de enviar e depois, com anexos); equipa Pulso |
+| Pedido de ajuda | O resumo de um acidente passado à equipa | N.º [REF], sessão, o que aconteceu, onde se magoou, se foi visto por médico, fotos e documentos | Utilizador (antes de enviar e depois, com anexos); equipa PULSE |
 
 ---
 
@@ -144,7 +144,7 @@ This file documents **what the product must do and the rules it must follow**. S
 | Idle | ATIVAR: ícone de conversa no topo, sem texto nem sugestões a ocupar o ecrã. TRIAGEM: mensagem de apresentação que diz o que o assistente faz («esclarecer dúvidas sobre a tua cobertura ou ajudar-te se aconteceu alguma coisa») e que pode passar a uma pessoa. |
 | Thinking | PREPARAR: badge «IA · a preparar» e os fatores do preço a aparecer um a um com visto. Assistente: indicador de escrita com o rótulo «Assistente automático». PROPOSTA a carregar: skeleton dos 4 cartões. |
 | Streaming | Assistente: a resposta aparece progressivamente na bolha e pode ser interrompida («Parar»). PREPARAR: os fatores entram um a um. A proposta só é mostrada completa (nunca preço sem porquê). |
-| Fallback / Low confidence / Offline | Baixa confiança numa dúvida: aviso «Esta dúvida precisa de uma pessoa. Vou passar a conversa à equipa Pulso. Tempo estimado: [N] min.» (EQUIPA). Falha a preparar a proposta: «Não conseguimos preparar a proposta agora…» + «Tentar outra vez» + «Falar com uma pessoa». Sem pessoas: SEMPESSOAS. Sem rede: banner com a mensagem guardada e o 112. Em todos os ecrãs de acidente, «Falar já com uma pessoa» está sempre visível. |
+| Fallback / Low confidence / Offline | Baixa confiança numa dúvida: aviso «Esta dúvida precisa de uma pessoa. Vou passar a conversa à equipa PULSE. Tempo estimado: [N] min.» (EQUIPA). Falha a preparar a proposta: «Não conseguimos preparar a proposta agora…» + «Tentar outra vez» + «Falar com uma pessoa». Sem pessoas: SEMPESSOAS. Sem rede: banner com a mensagem guardada e o 112. Em todos os ecrãs de acidente, «Falar já com uma pessoa» está sempre visível. |
 
 - **What the AI Can Do on Its Own**: preparar e explicar a proposta a partir das escolhas da pessoa; mostrar contexto informativo (ex.: meteorologia) que não altera a cobertura; responder a dúvidas citando as condições; fazer as 4 perguntas de triagem; preparar o resumo do pedido; passar a conversa a uma pessoa quando não tem confiança.
 - **What the AI Only Suggests (user must confirm)**: a proposta (pagamento só com «Ativar e pagar»); prolongamentos (só com «Confirmar · + [PREÇO]»); o resumo do pedido de ajuda (só enviado com «Confirmar e enviar»); a interpretação do tema da conversa («Percebi que é sobre a cobertura. Certo?»).

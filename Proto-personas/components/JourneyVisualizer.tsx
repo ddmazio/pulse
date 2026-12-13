@@ -356,7 +356,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
           </div>
         </div>
 
-        {/* Pain Points vs Pulso Opportunities at this Stage */}
+        {/* Pain Points vs PULSE Opportunities at this Stage */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
           <div className="bg-rose-50/50 border border-rose-200/60 p-5 rounded-xl space-y-3">
             <h4 className="text-xs font-bold text-rose-900 flex items-center gap-1.5">
@@ -375,7 +375,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
           <div className="bg-teal-50/50 border border-teal-200/60 p-5 rounded-xl space-y-3">
             <h4 className="text-xs font-bold text-teal-900 flex items-center gap-1.5">
               <Lightbulb className="w-4 h-4 text-teal-600" />
-              Oportunidades de Produto Pulso
+              Oportunidades de Produto PULSE
             </h4>
             <ul className="space-y-2 text-xs text-teal-950">
               {currentStage.opportunities.map((opp, i) => (

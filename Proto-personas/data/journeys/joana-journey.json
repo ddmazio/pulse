@@ -20,7 +20,7 @@
         "Falta de informação sobre seguro de responsabilidade civil para equipamentos de desporto adaptado"
       ],
       "opportunities": [
-        "Comunicação afirmativa do Pulso: 'Desporto para todos os corpos — sem questionários clínicos discriminatórios'",
+        "Comunicação afirmativa do PULSE: 'Desporto para todos os corpos — sem questionários clínicos discriminatórios'",
         "Inclusão expressa de modalidades adaptadas no menu principal"
       ]
     },
@@ -29,13 +29,13 @@
       "stageName": "2. Descoberta & Teste de Acessibilidade",
       "userGoal": "Validar se a app é utilizável com leitor de ecrã e se não há exclusões camufladas para pessoas com deficiência.",
       "userActions": [
-        "Abre o Pulso no iPhone utilizando a navegação por gestos do VoiceOver",
+        "Abre o PULSE no iPhone utilizando a navegação por gestos do VoiceOver",
         "Navega pelos botões com rótulos de acessibilidade claros e contraste cromático adequado",
         "Lê a secção de transparência sobre 'Condições de Cobertura'"
       ],
       "thoughts": "«Os botões estão bem identificados para o VoiceOver! E o texto diz explicitamente que o seguro cobre o acidente súbito da sessão desportiva, sem exclusão por deficiência física pré-existente.»",
       "emotions": "Surpreendida positivamente, aliviada, respeitada como cidadã e desportista",
-      "touchpoints": ["Interface da app Pulso (VoiceOver / Alto Contraste)", "Termos em linguagem clara"],
+      "touchpoints": ["Interface da app PULSE (VoiceOver / Alto Contraste)", "Termos em linguagem clara"],
       "painPoints": [
         "Medo de que o sistema bloqueie ao selecionar certas opções ou tente encaminhar para uma linha telefónica",
         "Termos contratuais tradicionais que usam linguagem capacitista ou conceitos vagos de 'invalidez prévia'"
@@ -93,7 +93,7 @@
         "Partilha um print do resumo da app no grupo de Telegram de atletas adaptados do Grande Porto"
       ],
       "thoughts": "«Vou já contar ao pessoal da associação de desporto adaptado. Finalmente uma app que não nos trata como doentes ou problemas de risco.»",
-      "emotions": "Grata, entusiasmada, defensora ativa da marca Pulso",
+      "emotions": "Grata, entusiasmada, defensora ativa da marca PULSE",
       "touchpoints": ["Notificação de encerramento da app", "Grupo de Telegram / Redes Sociais"],
       "painPoints": [
         "Falta de um programa de partilha que beneficie clubes e associações de desporto inclusivo"

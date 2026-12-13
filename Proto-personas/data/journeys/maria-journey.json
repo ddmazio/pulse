@@ -27,7 +27,7 @@
     {
       "stageNumber": 2,
       "stageName": "2. Tentativa de Descoberta & Sobrecarga Cognitiva",
-      "userGoal": "Tentar perceber o que é o Pulso e onde fica o balcão ou número de atendimento.",
+      "userGoal": "Tentar perceber o que é o PULSE e onde fica o balcão ou número de atendimento.",
       "userActions": [
         "Pede à vizinha para lhe mostrar a app no telemóvel",
         "Tenta ler os textos no ecrã mas acha a letra pequena e não compreende termos como 'micro-apólice', 'pay-per-use' ou 'onboarding'",
@@ -57,11 +57,11 @@
       "emotions": "Frustrada, defensiva, decidida a rejeitar",
       "touchpoints": ["Fluxo de pagamento digital"],
       "painPoints": [
-        "Incompatibilidade estrutural com o modelo de checkout instantâneo do Pulso",
+        "Incompatibilidade estrutural com o modelo de checkout instantâneo do PULSE",
         "Aversão total a transações puramente digitais sem recibo em papel carimbado"
       ],
       "opportunities": [
-        "Ponto de corte de produto: Não tentar forçar pagamentos manuais ou por referência Multibanco lenta no Pulso, pois violariam a proposta de valor de 'cobertura em menos de 1 minuto'"
+        "Ponto de corte de produto: Não tentar forçar pagamentos manuais ou por referência Multibanco lenta no PULSE, pois violariam a proposta de valor de 'cobertura em menos de 1 minuto'"
       ]
     },
     {
@@ -69,18 +69,18 @@
       "stageName": "4. Screener Gracioso & Fronteira de Produto (Off-Ramp)",
       "userGoal": "Ser respeitada nas suas necessidades sem ser menosprezada nem perder tempo.",
       "userActions": [
-        "O sistema de screener do Pulso apresenta uma mensagem de orientação preventiva: 'O Pulso foi desenhado para jovens adultos em sessões desportivas pontuais'",
+        "O sistema de screener do PULSE apresenta uma mensagem de orientação preventiva: 'O PULSE foi desenhado para jovens adultos em sessões desportivas pontuais'",
         "Sugere alternativas convencionais: 'Para caminhadas regulares e proteção anual completa sénior, recomendamos consultar a sua agência bancária habitual ou um mediador de seguros certificado'",
         "Apresenta um botão de partilha para enviar a recomendação a um familiar jovem"
       ],
       "thoughts": "«Pronto, ao menos foram honestos. Disseram logo que isto é para os jovens e que para o meu caso o melhor é ir ao balcão do banco.»",
       "emotions": "Respeitada, elucidada, em paz",
-      "touchpoints": ["Mensagem de saída empática (Graceful Off-Ramp) na interface do Pulso"],
+      "touchpoints": ["Mensagem de saída empática (Graceful Off-Ramp) na interface do PULSE"],
       "painPoints": [
         "Sentimento de exclusão se a mensagem for fria ou usar mensagens de erro técnicas ('Idade inválida')"
       ],
       "opportunities": [
-        "Design de 'Anti-Persona Care': Uma saída elegante e educativa que reforça a reputação ética da marca Pulso sem onerar os custos operacionais com suporte inútil"
+        "Design de 'Anti-Persona Care': Uma saída elegante e educativa que reforça a reputação ética da marca PULSE sem onerar os custos operacionais com suporte inútil"
       ]
     },
     {
@@ -99,7 +99,7 @@
         "Custos mais elevados e processos mais lentos, mas que para o seu perfil psicológico constituem um benefício de tranquilidade"
       ],
       "opportunities": [
-        "A equipa do Pulso poupou centenas de euros em chamadas de suporte, estornos e reclamações na ASF (Autoridade de Supervisão de Seguros e Fundos de Pensões)"
+        "A equipa do PULSE poupou centenas de euros em chamadas de suporte, estornos e reclamações na ASF (Autoridade de Supervisão de Seguros e Fundos de Pensões)"
       ]
     }
   ]

@@ -18,7 +18,7 @@ export default function AccidentQuestions() {
       placeholder="Type or dictate your answer"
       nextHref={href("11-6")}
     >
-      {/* Safety first: 112 is never delayed by insurance questions (Pulso principle 5) */}
+      {/* Safety first: 112 is never delayed by insurance questions (PULSE principle 5) */}
       <ChatBubble from="assistant" who={ASSISTANT}>
         First, are you safe? If you or someone else is badly hurt, call 112 now. The questions can wait.
       </ChatBubble>

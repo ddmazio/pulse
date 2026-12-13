@@ -1,5 +1,5 @@
 {
-  "project": "Pulso — Microsseguro Desportivo Sob Demanda",
+  "project": "PULSE — Microsseguro Desportivo Sob Demanda",
   "generatedAt": "2026-10-10",
   "methodology": "Normas Nielsen Norman Group (NN/g) & Desk Research Portugal",
   "categories": [
@@ -68,7 +68,7 @@
       ],
       "opportunities": [
         "Screener de Qualificação Antecipado: filtro de idade e objetivo na primeira interação.",
-        "Saída Graciosa (Graceful Off-Ramp): Mensagem empática que esclarece o foco do Pulso e recomenda canais bancários e seguradoras convencionais seniores.",
+        "Saída Graciosa (Graceful Off-Ramp): Mensagem empática que esclarece o foco do PULSE e recomenda canais bancários e seguradoras convencionais seniores.",
         "Blindagem operacional do negócio: evitar o custo de suporte de 15€ por chamada num produto que fatura 2,50€ por apólice."
       ],
       "affectedPersonas": ["maria"]

@@ -51,9 +51,9 @@
   ],
   "pulsoFit": {
     "fitScore": "Incompatível (Anti-Persona)",
-    "whyTheyBuyOrReject": "Maria é a personificação exata do utilizador para quem o Pulso NÃO foi desenhado. Tentar convertê-la ou adaptar o produto à sua medida destruiria a proposta de valor do Pulso (rapidez < 60s, preço ultrabaixo de 2€, modelo 100% digital e sem intermediação telefónica dispendiosa). O custo de aquisição e suporte para este perfil seria 10x superior à receita de uma microapólice.",
+    "whyTheyBuyOrReject": "Maria é a personificação exata do utilizador para quem o PULSE NÃO foi desenhado. Tentar convertê-la ou adaptar o produto à sua medida destruiria a proposta de valor do PULSE (rapidez < 60s, preço ultrabaixo de 2€, modelo 100% digital e sem intermediação telefónica dispendiosa). O custo de aquisição e suporte para este perfil seria 10x superior à receita de uma microapólice.",
     "keyFeaturesNeeded": [
-      "Atendimento por balcão presencial com contrato assinado em papel (oposto à arquitetura Pulso)",
+      "Atendimento por balcão presencial com contrato assinado em papel (oposto à arquitetura PULSE)",
       "Linha telefónica com operador humano disponível para esclarecer dúvidas prévias",
       "Métodos de pagamento por talão de Multibanco físico"
     ],
@@ -66,7 +66,7 @@
       "Towers Watson e Eling et al.: A literacia financeira digital e a confiança em recomendações automáticas decaem acentuadamente após os 55 anos"
     ],
     "hypothesesToValidate": [
-      "H1 (Fronteira): O screener do Pulso deve identificar a idade (> 40 ou > 55) logo no início para evitar frustração",
+      "H1 (Fronteira): O screener do PULSE deve identificar a idade (> 40 ou > 55) logo no início para evitar frustração",
       "H2 (Encaminhamento): A mensagem de recusa elegante deve direcionar o utilizador sénior para a sua seguradora bancária tradicional (ex: Fidelidade, Tranquilidade) com respeito e clareza",
       "H3: Tentar criar uma interface adaptada a este perfil aumentaria a fricção para o Tiago e para a Joana em mais de 70%"
     ],

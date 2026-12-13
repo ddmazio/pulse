@@ -1,6 +1,6 @@
-# Desk Research & Base Metodológica — Projeto Pulso
+# Desk Research & Base Metodológica — Projeto PULSE
 
-*Documento original de suporte à criação e validação das personas do projeto de microsseguro desportivo Pulso.*
+*Documento original de suporte à criação e validação das personas do projeto de microsseguro desportivo PULSE.*
 
 ---
 
@@ -52,9 +52,9 @@
 
 ---
 
-## 4. Risco por Atividade e Níveis no Catálogo Pulso
+## 4. Risco por Atividade e Níveis no Catálogo PULSE
 
-| Atividade | Taxa de Lesão Estimada | Nível Pulso |
+| Atividade | Taxa de Lesão Estimada | Nível PULSE |
 | :--- | :--- | :--- |
 | Caminhada, corrida leve, bicicleta urbana | 0,19 a 1,5 por 1.000 h | Nível 1 |
 | Corrida urbana, parkrun, treino funcional | 7,7 por 1.000 h (iniciante: 17,8) | Nível 2 |

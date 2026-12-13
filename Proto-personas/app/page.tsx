@@ -166,7 +166,7 @@ export default function Home() {
       </main>
 
       <footer className="py-10 text-center text-sm text-slate-500">
-        PULSE (Pulso) · personas, jornadas e survey. Dados em <code>data/</code>, artefactos em <code>artifacts/</code>.
+        PULSE · personas, jornadas e survey. Dados em <code>data/</code>, artefactos em <code>artifacts/</code>.
       </footer>
     </div>
   );

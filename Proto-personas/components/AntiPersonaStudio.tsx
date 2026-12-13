@@ -78,7 +78,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
             Anti-Persona Studio: {antiPersona.name} ({antiPersona.age} anos, Sintra)
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Segundo a Nielsen Norman Group, uma <strong>anti-persona</strong> é o antídoto essencial contra o erro fatal de "tentar desenhar um produto para toda a gente". A Maria permite à equipa do Pulso definir limites firmes de negócio, proteger a margem financeira e conceber um mecanismo respeitoso de saída graciosa (<em>graceful off-ramp</em>).
+            Segundo a Nielsen Norman Group, uma <strong>anti-persona</strong> é o antídoto essencial contra o erro fatal de "tentar desenhar um produto para toda a gente". A Maria permite à equipa do PULSE definir limites firmes de negócio, proteger a margem financeira e conceber um mecanismo respeitoso de saída graciosa (<em>graceful off-ramp</em>).
           </p>
 
           <div className="pt-2 flex flex-wrap gap-3">
@@ -109,7 +109,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
                 Simulador Interativo
               </span>
               <h3 className="text-lg font-bold text-slate-900">
-                Teste de Screener: Algoritmo de Triagem do Pulso
+                Teste de Screener: Algoritmo de Triagem do PULSE
               </h3>
             </div>
             <p className="text-xs text-slate-500">
@@ -236,7 +236,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
               <div className="space-y-1">
                 <h4 className="font-bold text-sm">
                   {screenerResult === "pass"
-                    ? "Perfil Aprovado: Target Core do Pulso"
+                    ? "Perfil Aprovado: Target Core do PULSE"
                     : "Perfil Desqualificado: Encaminhado para Saída Graciosa (Off-Ramp)"}
                 </h4>
                 <p className="text-xs">
@@ -297,7 +297,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
       <div className="bg-white p-6 sm:p-8 rounded-2xl space-y-6">
         <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <AlertOctagon className="w-5 h-5 text-rose-600" />
-          O Que Aconteceria se o Pulso Tentasse Adaptar o Produto à Maria?
+          O Que Aconteceria se o PULSE Tentasse Adaptar o Produto à Maria?
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -350,7 +350,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
                 Simulação do Ecrã de "Saída Graciosa" (Graceful Off-Ramp)
               </h4>
               <p className="text-xs text-slate-500">
-                Veja como o Pulso comunica a recusa no ecrã de onboarding sem ofender o utilizador sénior.
+                Veja como o PULSE comunica a recusa no ecrã de onboarding sem ofender o utilizador sénior.
               </p>
             </div>
             <button
@@ -369,10 +369,10 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
 
               <div className="text-center space-y-1">
                 <h5 className="font-bold text-base text-white">
-                  Obrigado pelo seu interesse no Pulso
+                  Obrigado pelo seu interesse no PULSE
                 </h5>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  A aplicação Pulso foi concebida para quem prefere tratar tudo no telemóvel, em sessões desportivas pontuais de curta duração.
+                  A aplicação PULSE foi concebida para quem prefere tratar tudo no telemóvel, em sessões desportivas pontuais de curta duração.
                 </p>
               </div>
 

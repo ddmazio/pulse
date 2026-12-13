@@ -1,6 +1,6 @@
-# Resultados do survey — PULSE (Pulso)
+# Resultados do survey — PULSE
 
-Fonte: Pulso: respostas do survey (Google Forms), 17 out – nov 2026. 34 respostas completas de 38.
+Fonte: PULSE: respostas do survey (Google Forms), 17 out – nov 2026. 34 respostas completas de 38.
 
 > Amostra de conveniência: 10 das 34 pessoas trabalham em Design ou UX e 26 vivem na Área Metropolitana de Lisboa. Os números indicam tendências, não representam a população portuguesa.
 
@@ -102,7 +102,7 @@ Ninguém na amostra pratica desporto adaptado, por isso o survey não valida nem
 
 O survey contraria a fronteira por idade: o maior grupo tem 45 a 54 anos e o interesse é parecido em todas as idades. A fronteira real é a confiança no canal digital.
 
-- H1 (Fronteira): O screener do Pulso deve identificar a idade (> 40 ou > 55) logo no início para evitar frustração
+- H1 (Fronteira): O screener do PULSE deve identificar a idade (> 40 ou > 55) logo no início para evitar frustração
   - **refutada**: Na faixa 45–54 (14 pessoas), o interesse é 3,5 e o conforto na app 3,4 em 5; na 55–64, o interesse é 4,0. Filtrar por mais de 40 ou mais de 55 afastaria o maior grupo interessado.
 - H2 (Encaminhamento): A mensagem de recusa elegante deve direcionar o utilizador sénior para a sua seguradora bancária tradicional (ex: Fidelidade, Tranquilidade) com respeito e clareza
   - **parcial**: Faz sentido para quem não quer a app: a única pessoa com 65 a 74 anos deu 1 em 5 ao conforto na app. Encaminhar pela preferência de canal, não pela idade.
