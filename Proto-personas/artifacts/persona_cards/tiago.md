@@ -42,7 +42,7 @@ Nunca deu grande importância a seguros de acidentes pessoais até há três mes
 
 ## 4. Perfil Desportivo e Nível de Risco
 
-| Atividade | Frequência | Ambiente | Nível Pulso | Lesões Frequentes |
+| Atividade | Frequência | Ambiente | Nível PULSE | Lesões Frequentes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Surf Recreativo** | 2 a 3 tardes / mês | Mar aberto (Ericeira, Guincho) | Nível 4 | Luxação de ombro, cortes na quilha, pancadas com a prancha, entorses |
 | **Corrida Urbana / Trail** | 2 vezes / semana | Asfalto e terra batida (Monsanto) | Nível 2 | Entorse de tornozelo, roturas musculares, quedas |
@@ -73,10 +73,10 @@ Nunca deu grande importância a seguros de acidentes pessoais até há três mes
 
 ---
 
-## 7. Adequação ao Produto Pulso (Pulso Fit)
+## 7. Adequação ao Produto PULSE (PULSE Fit)
 
 - **Classificação de Fit:** **Alto (95%)**
-- **Por que compra:** Tiago é o utilizador perfeito do Pulso. Junta prática desportiva individual ao ar livre, decisão por impulso, elevado uso de pagamentos digitais e necessidade de proteção temporária sem compromisso.
+- **Por que compra:** Tiago é o utilizador perfeito do PULSE. Junta prática desportiva individual ao ar livre, decisão por impulso, elevado uso de pagamentos digitais e necessidade de proteção temporária sem compromisso.
 - **Risco de Perda / Fricção:** Se a aplicação exigir comprovativo de morada, NIF ou múltiplos ecrãs no primeiro contacto.
 
 ---

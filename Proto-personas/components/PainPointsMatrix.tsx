@@ -26,7 +26,7 @@ export const PainPointsMatrixComponent: React.FC<PainPointsMatrixProps> = ({ mat
           </div>
         </div>
         <p className="text-xs text-slate-600 max-w-3xl">
-          Mapeamento comparativo entre as fricções crónicas da indústria seguradora tradicional em Portugal e os requisitos de produto desenhados para o Pulso.
+          Mapeamento comparativo entre as fricções crónicas da indústria seguradora tradicional em Portugal e os requisitos de produto desenhados para o PULSE.
         </p>
       </div>
 
@@ -85,7 +85,7 @@ export const PainPointsMatrixComponent: React.FC<PainPointsMatrixProps> = ({ mat
               <div className="bg-teal-50/50 border border-teal-200/60 p-5 rounded-xl space-y-3">
                 <h4 className="text-xs font-bold text-teal-900 flex items-center gap-2">
                   <Lightbulb className="w-4 h-4 text-teal-600" />
-                  Solução & Oportunidade Pulso
+                  Solução & Oportunidade PULSE
                 </h4>
                 <ul className="space-y-2.5 text-xs text-teal-950">
                   {cat.opportunities.map((opp, i) => (

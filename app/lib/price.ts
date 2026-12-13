@@ -26,7 +26,7 @@ export { SLOT_MINUTES, MAX_MINUTES, MIN_MINUTES, MIN_SESSION_PRICE, RISK_LEVEL_F
 /** Activities offered in the app. "other" is named by the person, who also picks its risk. */
 /**
  * Walking first and adapted sport in the main grid: a walk weighs the same as a surf session
- * (Pulso principle 1). Risk levels come from lib/pricing and never depend on the person.
+ * (PULSE principle 1). Risk levels come from lib/pricing and never depend on the person.
  */
 export const ACTIVITIES = ["walking", "running", "football", "cycling", "hiking"] as const
 export type ActivityId = (typeof ACTIVITIES)[number] | "other"

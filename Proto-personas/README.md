@@ -1,10 +1,10 @@
-# Pulso — Personas Sintéticas & Consumer Journey (Normas NN/g)
+# PULSE — Personas Sintéticas & Consumer Journey (Normas NN/g)
 
-Projeto de investigação de utilizadores e modelação de **personas sintéticas** e **jornadas do consumidor** para o produto **Pulso** (microsseguro de acidentes pessoais sob demanda para atividades desportivas ao ar livre em Portugal).
+Projeto de investigação de utilizadores e modelação de **personas sintéticas** e **jornadas do consumidor** para o produto **PULSE** (microsseguro de acidentes pessoais sob demanda para atividades desportivas ao ar livre em Portugal).
 
 ---
 
-## 📌 Sobre o Produto Pulso
+## 📌 Sobre o Produto PULSE
 
 - **Conceito:** Seguro de acidentes pessoais ativado com base na atividade desportiva — desde uma corrida no parque até uma tarde de surf. Uma aplicação onde o praticante indica o que está a fazer e obtém cobertura em **menos de 1 minuto**.
 - **Parâmetros:** O utilizador indica a **atividade**, o **local** e a **duração**.
@@ -28,7 +28,7 @@ O projeto implementa **3 Personas Alvo** e **1 Anti-Persona**, fundamentadas nas
 
 ## 📊 Survey (primária, out–nov 2026)
 
-**34 respostas completas** (38 começaram) ao survey *Pulso: respostas do survey*. Os números agregados estão em `data/research_basis/survey.json` (sem respostas individuais) e o resumo em `artifacts/survey/resultados_survey.md`. No site, a aba **Survey** mostra os resultados e cada persona mostra o que o survey confirma ou contraria nas suas hipóteses.
+**34 respostas completas** (38 começaram) ao survey *PULSE: respostas do survey*. Os números agregados estão em `data/research_basis/survey.json` (sem respostas individuais) e o resumo em `artifacts/survey/resultados_survey.md`. No site, a aba **Survey** mostra os resultados e cada persona mostra o que o survey confirma ou contraria nas suas hipóteses.
 
 Principais conclusões:
 - **O dia a dia domina, não o desporto radical.** A atividade principal é ginásio ou treino ao ar livre (10) e caminhada ou trilho (10). Surf aparece em 2. O produto deve abrir com caminhada, corrida e treino, e tratar o surf como caso de alto risco.
@@ -139,7 +139,7 @@ Abra no seu navegador: [http://localhost:3000](http://localhost:3000)
 
 Na aba **Chat com Personas**, pode:
 1. **Entrevistar o Tiago, a Rita ou a Joana** em primeira pessoa para testar argumentos de produto, receios e preços aceitáveis.
-2. **Interagir com a Anti-Persona Maria** para compreender na prática a sua resistência a pagamentos digitais e o porquê de o modelo do Pulso não a servir.
+2. **Interagir com a Anti-Persona Maria** para compreender na prática a sua resistência a pagamentos digitais e o porquê de o modelo do PULSE não a servir.
 3. **Conversar com o Especialista UX & Metodólogo** para inspecionar os fundamentos teóricos, fontes da desk research e decisões de design.
 
 ---

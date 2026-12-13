@@ -20,7 +20,7 @@ This file documents the **structure of a digital product**: which screens exist,
 ## 1. Sitemap
 
 - **Version**: 1.0
-- **Owner**: Grupo 1 (Nelson Delicado, Marta Casal, Ellen Dámasio, Susana Martins)
+- **Owner**: Grupo 1 (Nelson Delicado, Marta Casal, Ellen Damazio, Susana Martins)
 - **Last updated**: 2026-11-07
 - **Entry Point (where a new user lands first)**: ATIVAR
 
@@ -37,7 +37,7 @@ ATIVAR - Ativar uma sessão                         [A01]
           PROLONGAR - Confirmar prolongamento (popup)
           PARAR - Confirmar fim da sessão (popup)
           SEGURANCA - Precisas de socorro agora?   [C05]
-  TRIAGEM - Assistente Pulso                       [C01]
+  TRIAGEM - Assistente PULSE                       [C01]
     DUVIDA - Sobre que sessão é a dúvida?          [C02]
       RESPOSTA - Resposta automática               [C03]
         EQUIPA - Dúvida passada à equipa           [C04]
@@ -158,12 +158,12 @@ SEGURANCA aparece duas vezes porque tem duas entradas (ATIVA e TRIAGEM). É o me
 - **Back Goes To**: ATIVA (sessão continua)
 - **Risky Actions Needing Confirmation**: o próprio popup é a confirmação.
 
-### Screen: Assistente Pulso (TRIAGEM)
+### Screen: Assistente PULSE (TRIAGEM)
 
 - **User's Goal**: Dizer ao assistente que tipo de ajuda precisa.
 - **Main Action (one button)**: escolher um dos 3 temas («Tenho uma dúvida sobre a cobertura», «Aconteceu um acidente», «Outro assunto»)
 - **Secondary Actions**: escrever ou ditar uma mensagem livre (campo + microfone + enviar), menu «···».
-- **Must-Have Content**: cabeçalho «Assistente Pulso · Automático · não é uma pessoa», mensagem de apresentação que diz o que o assistente faz e que pode passar a conversa a uma pessoa, «Em que posso ajudar?», chips dos 3 temas.
+- **Must-Have Content**: cabeçalho «Assistente PULSE · Automático · não é uma pessoa», mensagem de apresentação que diz o que o assistente faz e que pode passar a conversa a uma pessoa, «Em que posso ajudar?», chips dos 3 temas.
 - **Comes From**: ícone de conversa em ATIVAR ou ATIVA; EXCLUSAO («Alguma dúvida?»)
 - **Goes Next To**: DUVIDA (dúvida); SEGURANCA (acidente)
 - **Back Goes To**: ecrã de origem
@@ -196,7 +196,7 @@ SEGURANCA aparece duas vezes porque tem duas entradas (ATIVA e TRIAGEM). É o me
 - **User's Goal**: Ter a dúvida resolvida por uma pessoa, sem repetir o que já escreveu.
 - **Main Action (one button)**: escrever à pessoa (campo «Escreve ao Rui»)
 - **Secondary Actions**: ligar (ícone de telefone).
-- **Must-Have Content**: aviso de passagem («Esta dúvida precisa de uma pessoa. Vou passar a conversa à equipa Pulso. Tempo estimado: 5 min. A pessoa vai ver o que já escreveste.»), marcador de entrada da pessoa com hora, cabeçalho com nome e «Pessoa», primeira mensagem da pessoa a dizer que é uma pessoa e que já leu a conversa.
+- **Must-Have Content**: aviso de passagem («Esta dúvida precisa de uma pessoa. Vou passar a conversa à equipa PULSE. Tempo estimado: 5 min. A pessoa vai ver o que já escreveste.»), marcador de entrada da pessoa com hora, cabeçalho com nome e «Pessoa», primeira mensagem da pessoa a dizer que é uma pessoa e que já leu a conversa.
 - **Comes From**: RESPOSTA
 - **Goes Next To**: nenhum (conversa termina aqui)
 - **Back Goes To**: TRIAGEM
@@ -218,7 +218,7 @@ SEGURANCA aparece duas vezes porque tem duas entradas (ATIVA e TRIAGEM). É o me
 - **User's Goal**: Ligar para o socorro e ter alguém da equipa com ele.
 - **Main Action (one button)**: «Ligar 112»
 - **Secondary Actions**: «Partilhar a minha localização» (com local e precisão), escrever à pessoa da equipa.
-- **Must-Have Content**: cabeçalho «Pedir ajuda · [NOME], da equipa Pulso, está contigo», botão 112 em destaque, localização atual, entrada de uma pessoa na conversa com hora, mensagem da pessoa.
+- **Must-Have Content**: cabeçalho «Pedir ajuda · [NOME], da equipa PULSE, está contigo», botão 112 em destaque, localização atual, entrada de uma pessoa na conversa com hora, mensagem da pessoa.
 - **Comes From**: SEGURANCA
 - **Goes Next To**: chamada para o 112 (fora da app); partilha de localização (sistema)
 - **Back Goes To**: SEGURANCA

@@ -1,6 +1,6 @@
 # cmu-microseguros
 
-PULSE (Pulso): on-demand accident insurance for outdoor sport. Group repo for the CMU course.
+PULSE: on-demand accident insurance for outdoor sport. Group repo for the CMU course.
 
 | Folder | What it is |
 |---|---|

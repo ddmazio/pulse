@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "NNgPersonaSchema",
-  "description": "Schema para Personas do projeto Pulso segundo normas da Nielsen Norman Group (NN/g)",
+  "description": "Schema para Personas do projeto PULSE segundo normas da Nielsen Norman Group (NN/g)",
   "type": "object",
   "required": [
     "id",

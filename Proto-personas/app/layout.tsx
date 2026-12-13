@@ -19,7 +19,7 @@ const gcmox = localFont({
 export const metadata: Metadata = {
   title: "PULSE · Personas, jornadas e survey",
   description:
-    "Personas, jornadas do consumidor, anti-persona e resultados do survey para o PULSE (Pulso), microsseguro de acidentes para desporto ao ar livre.",
+    "Personas, jornadas do consumidor, anti-persona e resultados do survey para o PULSE, microsseguro de acidentes para desporto ao ar livre.",
 };
 
 export default function RootLayout({

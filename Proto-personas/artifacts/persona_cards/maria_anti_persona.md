@@ -30,29 +30,29 @@ Contudo, todo o seu referencial de segurança e transações financeiras foi con
 
 ---
 
-## 3. Por que Maria é uma ANTI-PERSONA para o Pulso?
+## 3. Por que Maria é uma ANTI-PERSONA para o PULSE?
 
 Segundo as normas da Nielsen Norman Group (NN/g), uma **anti-persona** não representa um utilizador "mau", mas sim um segmento legítimo de utilizadores para quem o produto deliberadamente **NÃO** está a ser desenhado.
 
-Tentar servir a Maria traria as seguintes consequências destrutivas para o modelo do Pulso:
+Tentar servir a Maria traria as seguintes consequências destrutivas para o modelo do PULSE:
 
 ### 1. Incompatibilidade com os Critérios de Público-Alvo (Inclusão: 18 a 40 Anos)
-- O projeto Pulso circunscreve o seu lançamento inicial à faixa dos 18 aos 40 anos, onde se concentra a maior taxa de atividade desportiva outdoor individual e o menor índice de cobertura institucional.
+- O projeto PULSE circunscreve o seu lançamento inicial à faixa dos 18 aos 40 anos, onde se concentra a maior taxa de atividade desportiva outdoor individual e o menor índice de cobertura institucional.
 
 ### 2. Disparidade Atuarial e Risco de Sinistralidade Grave
 - Os dados do EuroSafe e de saúde pública revelam que acidentes em pessoas com mais de 60 anos, mesmo em caminhadas lentas, têm um risco desproporcionalmente elevado de fraturas complexas (colo do fémur, bacia) com necessidade de internamentos prolongados e cirurgias ortopédicas de alto custo. O prémio unitário de 1,50€ a 3,00€ por sessão não suporta esse perfil atuarial sem questionários clínicos extensos.
 
 ### 3. Custo Operacional de Aquisição e Suporte
-- Maria exige esclarecimentos por voz humana, contratos físicos impressos e comprovativos carimbados. O custo de uma chamada telefónica de 10 minutos de apoio ao cliente (5€ a 15€) é várias vezes superior à receita gerada por uma apólice de 2€. Forçar esse canal inviabilizaria a margem e a sustentabilidade económica do Pulso.
+- Maria exige esclarecimentos por voz humana, contratos físicos impressos e comprovativos carimbados. O custo de uma chamada telefónica de 10 minutos de apoio ao cliente (5€ a 15€) é várias vezes superior à receita gerada por uma apólice de 2€. Forçar esse canal inviabilizaria a margem e a sustentabilidade económica do PULSE.
 
 ### 4. Diluição da Proposta de Valor Core
-- Adaptar o fluxo do Pulso para acomodar as exigências de Maria (pagamentos por referência Multibanco que demoram horas a compensar, termos explicados em 20 ecrãs com texto longo) destruiria a experiência mágica de 45 segundos procurada pelo Tiago e pela Joana.
+- Adaptar o fluxo do PULSE para acomodar as exigências de Maria (pagamentos por referência Multibanco que demoram horas a compensar, termos explicados em 20 ecrãs com texto longo) destruiria a experiência mágica de 45 segundos procurada pelo Tiago e pela Joana.
 
 ---
 
 ## 4. Comparativo de Fronteira: Tiago (Target) vs Maria (Anti-Persona)
 
-| Dimensão | Tiago (Persona Alvo) | Maria (Anti-Persona) | Decisão de Produto Pulso |
+| Dimensão | Tiago (Persona Alvo) | Maria (Anti-Persona) | Decisão de Produto PULSE |
 | :--- | :--- | :--- | :--- |
 | **Tempo de Decisão** | 1 a 3 horas antes (no local) | Semanas / Anos de fidelização | Foco absoluto em ativação imediata (< 60s) |
 | **Canal de Pagamento** | Apple Pay / MB Way (1 toque) | Balcão físico / Dinheiro / Débito presencial | Rejeição de métodos analógicos lentos |
@@ -61,14 +61,14 @@ Tentar servir a Maria traria as seguintes consequências destrutivas para o mode
 
 ---
 
-## 5. Como o Pulso deve Lidar com a Maria? (Graceful Off-Ramp)
+## 5. Como o PULSE deve Lidar com a Maria? (Graceful Off-Ramp)
 
 A abordagem correta para com a Anti-Persona não é o desprezo, mas o **design empático de exclusão**:
 
 1. **Screener Preventivo no Início do Fluxo:**
    - Perguntar a faixa etária logo no primeiro passo para não gerar expectativas falsas.
 2. **Mensagem Educativa e Transparente (Saída Graciosa):**
-   - *«O Pulso é uma aplicação desenhada especificamente para sessões desportivas pontuais de jovens adultos. Para garantir a melhor proteção e assistência presencial para caminhadas regulares, recomendamos consultar a sua agência bancária ou uma apólice sénior anual junto de um mediador certificado (ex: Fidelidade, Tranquilidade).»*
+   - *«O PULSE é uma aplicação desenhada especificamente para sessões desportivas pontuais de jovens adultos. Para garantir a melhor proteção e assistência presencial para caminhadas regulares, recomendamos consultar a sua agência bancária ou uma apólice sénior anual junto de um mediador certificado (ex: Fidelidade, Tranquilidade).»*
 3. **Encaminhamento Ético:**
    - Disponibilizar ligações informativas para entidades oficiais de proteção do consumidor e seguradoras com rede física, fechando a interação com cortesia e sem frustração.
 

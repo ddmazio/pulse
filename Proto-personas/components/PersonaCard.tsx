@@ -80,7 +80,7 @@ export const PersonaCard: React.FC<PersonaCardProps> = ({
     persona.painPoints.forEach((p) => (md += `- ${p}\n`));
     md += `\n## Objetivos\n`;
     persona.goalsAndMotivations.forEach((g) => (md += `- ${g}\n`));
-    md += `\n## Fit Pulso: ${persona.pulsoFit.fitScore}\n${persona.pulsoFit.whyTheyBuyOrReject}\n`;
+    md += `\n## Fit PULSE: ${persona.pulsoFit.fitScore}\n${persona.pulsoFit.whyTheyBuyOrReject}\n`;
 
     navigator.clipboard.writeText(md);
     setCopied(true);
@@ -103,7 +103,7 @@ export const PersonaCard: React.FC<PersonaCardProps> = ({
     persona.painPoints.forEach((p) => (md += `- ${p}\n`));
     md += `\n## Objetivos\n`;
     persona.goalsAndMotivations.forEach((g) => (md += `- ${g}\n`));
-    md += `\n## Fit Pulso: ${persona.pulsoFit.fitScore}\n${persona.pulsoFit.whyTheyBuyOrReject}\n`;
+    md += `\n## Fit PULSE: ${persona.pulsoFit.fitScore}\n${persona.pulsoFit.whyTheyBuyOrReject}\n`;
 
     const blob = new Blob([md], { type: "text/markdown" });
     const url = URL.createObjectURL(blob);
@@ -215,7 +215,7 @@ export const PersonaCard: React.FC<PersonaCardProps> = ({
             <div>
               <h3 className="font-bold text-base flex items-center gap-2">
                 <Columns className="w-4 h-4 text-teal-400" />
-                Matriz Comparativa das 4 Personas do Projeto Pulso
+                Matriz Comparativa das 4 Personas do Projeto PULSE
               </h3>
               <p className="text-xs text-slate-300">
                 Visão panorâmica dos perfis para análise de recrutamento e definição de produto
@@ -304,7 +304,7 @@ export const PersonaCard: React.FC<PersonaCardProps> = ({
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-4 font-bold text-slate-700 bg-slate-50/50">Encaixe no Pulso (Fit)</td>
+                  <td className="p-4 font-bold text-slate-700 bg-slate-50/50">Encaixe no PULSE (Fit)</td>
                   {personas.map((p) => (
                     <td key={p.id} className="p-4 border-l border-slate-200">
                       <span
@@ -663,7 +663,7 @@ export const PersonaCard: React.FC<PersonaCardProps> = ({
                 <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/50">
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="text-sm font-bold text-indigo-900">
-                      Adequação ao Produto Pulso (Pulso Fit)
+                      Adequação ao Produto PULSE (PULSE Fit)
                     </h4>
                     <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-200 text-indigo-900">
                       Fit: {persona.pulsoFit.fitScore}

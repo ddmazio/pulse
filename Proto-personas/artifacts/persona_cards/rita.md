@@ -42,7 +42,7 @@ Há duas semanas, um colega do grupo informal de BTT sofreu uma queda aparatosa 
 
 ## 4. Perfil Desportivo e Nível de Risco
 
-| Atividade | Frequência | Ambiente | Nível Pulso | Lesões Frequentes |
+| Atividade | Frequência | Ambiente | Nível PULSE | Lesões Frequentes |
 | :--- | :--- | :--- | :--- | :--- |
 | **BTT em Serra / Trilhos** | 2 a 3 fins de semana / mês | Montanha e rocha (Sameiro, Gerês) | Nível 3 | Fraturas de clavícula/punho, traumatismos, escoriações profundas |
 | **Trail Running Amador** | 1 a 2 vezes / semana | Parque florestal e terra batida | Nível 2 | Entorses graves de tornozelo, roturas de menisco |
@@ -72,10 +72,10 @@ Há duas semanas, um colega do grupo informal de BTT sofreu uma queda aparatosa 
 
 ---
 
-## 7. Adequação ao Produto Pulso (Pulso Fit)
+## 7. Adequação ao Produto PULSE (PULSE Fit)
 
 - **Classificação de Fit:** **Alto (85%)**
-- **Por que compra:** Abre um segmento complementar de grande rentabilidade para o Pulso: desportistas com dependentes que praticam atividades de risco moderado a elevado em montanha.
+- **Por que compra:** Abre um segmento complementar de grande rentabilidade para o PULSE: desportistas com dependentes que praticam atividades de risco moderado a elevado em montanha.
 - **Funcionalidade Chave Exigida:** Opção "Adicionar Dependente Menor" (+1 a 2€) na mesma apólice rápida.
 
 ---

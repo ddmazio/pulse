@@ -42,7 +42,7 @@ No entanto, a sua experiência com serviços financeiros e seguradoras convencio
 
 ## 4. Perfil Desportivo e Nível de Risco
 
-| Atividade | Frequência | Ambiente | Nível Pulso | Lesões Frequentes |
+| Atividade | Frequência | Ambiente | Nível PULSE | Lesões Frequentes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Handbike (Ciclismo Adaptado)** | 2 vezes / semana | Ciclovias e asfalto plano (Marginal de Matosinhos) | Nível 3 | Capotamento em lancil, choque com peões, lesões em ombros |
 | **Canoagem Adaptada** | 1 vez / semana (estações quentes) | Estuário do Rio Douro | Nível 3 | Hipotermia em viragem, entorses de punho, escoriações |
@@ -72,10 +72,10 @@ No entanto, a sua experiência com serviços financeiros e seguradoras convencio
 
 ---
 
-## 7. Adequação ao Produto Pulso (Pulso Fit)
+## 7. Adequação ao Produto PULSE (PULSE Fit)
 
 - **Classificação de Fit:** **Médio-Alto (80%)**
-- **Por que compra:** Se o Pulso mantiver a promessa de ser focado estritamente na atividade desportiva em curso (sem questionários médicos invasivos), Joana torna-se a mais fiel utilizadora e defensora da marca.
+- **Por que compra:** Se o PULSE mantiver a promessa de ser focado estritamente na atividade desportiva em curso (sem questionários médicos invasivos), Joana torna-se a mais fiel utilizadora e defensora da marca.
 - **Risco de Reputação:** Falhas no suporte a tecnologias de apoio (VoiceOver) ou termos com exclusões capacitistas veladas destroem a confiança.
 
 ---

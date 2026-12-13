@@ -30,7 +30,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
         id: "t-init",
         role: "assistant",
         content:
-          "Boas! Sou o Tiago. Corro em Lisboa e surfo na Ericeira quando o mar está bom. Podes perguntar-me qualquer coisa sobre como decido as minhas idas ao mar, o que acho de seguros tradicionais ou quanto estaria disposto a pagar no Pulso.",
+          "Boas! Sou o Tiago. Corro em Lisboa e surfo na Ericeira quando o mar está bom. Podes perguntar-me qualquer coisa sobre como decido as minhas idas ao mar, o que acho de seguros tradicionais ou quanto estaria disposto a pagar no PULSE.",
         senderName: "Tiago Ferreira",
         avatar: "🏄‍♂️",
         timestamp: "Agora",
@@ -52,7 +52,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
         id: "j-init",
         role: "assistant",
         content:
-          "Olá! Chamo-me Joana. Sou designer de acessibilidade no Porto, utilizadora de cadeira de rodas e pratico handbike na marginal e canoagem no Douro. Podes perguntar-me sobre as barreiras que encontro nas seguradoras tradicionais e o que o Pulso precisa de garantir para ser autenticamente inclusivo.",
+          "Olá! Chamo-me Joana. Sou designer de acessibilidade no Porto, utilizadora de cadeira de rodas e pratico handbike na marginal e canoagem no Douro. Podes perguntar-me sobre as barreiras que encontro nas seguradoras tradicionais e o que o PULSE precisa de garantir para ser autenticamente inclusivo.",
         senderName: "Joana Vasconcelos",
         avatar: "🧑‍🦽",
         timestamp: "Agora",
@@ -74,7 +74,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
         id: "a-init",
         role: "assistant",
         content:
-          "Olá! Sou o Especialista de Investigação UX e Metodólogo do projeto Pulso. Posso esclarecer o raciocínio por trás de cada persona, os dados científicos da desk research (Eurobarómetro, DL 10/2009, EuroSafe), a metodologia NN/g ou a razão de exclusão da anti-persona Maria.",
+          "Olá! Sou o Especialista de Investigação UX e Metodólogo do projeto PULSE. Posso esclarecer o raciocínio por trás de cada persona, os dados científicos da desk research (Eurobarómetro, DL 10/2009, EuroSafe), a metodologia NN/g ou a razão de exclusão da anti-persona Maria.",
         senderName: "Especialista UX & Metodólogo",
         avatar: "🔬",
         timestamp: "Agora",
@@ -107,7 +107,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
     ],
     joana: [
       "Que barreiras encontraste nas seguradoras tradicionais?",
-      "O que tem o Pulso de garantir para ser acessível no teu telemóvel?",
+      "O que tem o PULSE de garantir para ser acessível no teu telemóvel?",
       "Porque recusas questionários sobre o teu histórico médico?",
       "Como percebes o risco de colisão durante os treinos de handbike?",
     ],
@@ -190,7 +190,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
       if (!replyText) {
         replyText = generateClientMockReply(activePersonaId, text);
-        providerName = "Motor Inteligente Pulso";
+        providerName = "Motor Inteligente PULSE";
       }
 
       const assistantMsg: Message = {
@@ -216,7 +216,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
         content: fallbackReply,
         senderName: activePersonaMeta.name,
         avatar: activePersonaMeta.avatar,
-        provider: "Motor Inteligente Pulso",
+        provider: "Motor Inteligente PULSE",
         timestamp: "Agora",
       };
       setMessages((prev) => ({
@@ -401,7 +401,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
           </button>
         </form>
         <p className="text-xs text-slate-400 mt-2 text-center">
-          Compatível com GitHub Pages e partilha pública. As respostas utilizam os dados científicos da desk research do Pulso.
+          Compatível com GitHub Pages e partilha pública. As respostas utilizam os dados científicos da desk research do PULSE.
         </p>
       </div>
     </div>

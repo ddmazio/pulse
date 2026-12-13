@@ -75,7 +75,7 @@ const DEFAULT_SESSION: Session = {
   otherName: "",
   otherRisk: null,
   durationMin: 90,
-  // Gear is a paid extra: off until the person turns it on (Pulso principle 3)
+  // Gear is a paid extra: off until the person turns it on (PULSE principle 3)
   gear: false,
   place: "Parque da Cidade",
   zone: "urban",
