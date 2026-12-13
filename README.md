@@ -6,7 +6,7 @@ Accident insurance you switch on for one workout, priced by the half hour, that 
 
 ![Three PULSE screens: Turn on, Quote and Active session](docs/images/pulse-screens.png)
 
-*Handoff screens for the Turn on flow. Amounts show as placeholders (€X.XX).*
+*Handoff screens for the Turn on flow.*
 
 Group project for the Advanced Program in AI for User Experience Design, CMU Portugal Academy. October to December 2026, 9 weeks.
 
@@ -65,5 +65,3 @@ This is an academic prototype.
 - **No insurer partnership.** Allianz appears in the prototype only as an example of an issuing insurer.
 - **Prices are placeholders.** Base rate, risk factors and condition factors are not based on claims data. See [docs/pricing.md](docs/pricing.md) for the logic and its open questions.
 - **Personas are synthetic.** They come from desk research and a survey (see [`Proto-personas/`](Proto-personas/)).
-
-The product was called "Pulso" in early research and specs. It is PULSE everywhere now.
