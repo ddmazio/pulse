@@ -2,7 +2,7 @@
 
 Accident insurance you switch on for one workout, priced by the half hour, that switches itself off.
 
-**[Open the live prototype](https://cmu-microseguros.vercel.app/s/01-1)** | [Design system](https://cmu-microseguros.vercel.app/design-system) | [Research site (personas and journeys)](https://ddmazio.github.io/cmu-personas/)
+**[Open the live prototype](https://cmu-microseguros.vercel.app/s/01-1)** | [Design system](https://cmu-microseguros.vercel.app/design-system) | [Research site (personas and journeys)](https://martacasal.github.io/cmu-microseguros/)
 
 ![Three PULSE screens: Turn on, Quote and Active session](docs/images/pulse-screens.png)
 
@@ -16,7 +16,7 @@ Group project for the Advanced Program in AI for User Experience Design, CMU Por
 | --- | --- |
 | [`app/`](app/) | The PULSE prototype. Next.js and shadcn/ui. Every screen lives at `/s/<id>`, the full list at `/screens`, the design system at `/design-system`. Deployed on Vercel. |
 | [`Vault/`](Vault/) | Obsidian vault for the design process: specs (design system tokens, information architecture, product requirements), proofs of concept, the AI agents' rules and the handoff specs. |
-| [`Proto-personas/`](Proto-personas/) | Earlier research phase: synthetic personas, journeys, pain points and survey results, in European Portuguese. A second Next.js app, published at [ddmazio.github.io/cmu-personas](https://ddmazio.github.io/cmu-personas/). |
+| [`Proto-personas/`](Proto-personas/) | Earlier research phase: synthetic personas, journeys, pain points and survey results, in European Portuguese. A second Next.js app, published at [martacasal.github.io/cmu-microseguros](https://martacasal.github.io/cmu-microseguros/). |
 | [`my-labs/`](my-labs/) | Personal class lab exercises, one folder per person (`ellen/`, `marta/`). Early pricing experiments in Python and HTML. |
 | [`docs/`](docs/) | [How we calculated the price](docs/pricing.md), and the images for this README. |
 
