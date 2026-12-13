@@ -40,11 +40,9 @@ The research site runs the same way from `Proto-personas/`. Its chat uses mock a
 
 ## Team
 
-| Person | Role |
-| --- | --- |
-| Ellen Damazio | [CONFIRM: role] |
-| Marta Casal | [CONFIRM: role] |
-| Nelson Delicado | [CONFIRM: role] |
+- Ellen Damazio
+- Marta Casal
+- Nelson Delicado
 
 ## How we used AI: "AI checks, people decide"
 
