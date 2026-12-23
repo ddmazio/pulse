@@ -49,6 +49,10 @@ export type PastSession = {
   /** what the minutes used cost */
   charged: number
   endedAt: number
+  /** paid up front for the slot (what came back as credit is paid minus charged) */
+  paid?: number
+  /** credit from earlier sessions used to pay for this one */
+  creditUsed?: number
 }
 export type Onboarding = {
   location: "allowed" | "manual" | null
@@ -428,7 +432,7 @@ export function clearSession() {
 }
 
 function pastOf(sess: Session, usedMin: number, charged: number, endedAt: number): PastSession {
-  return { activity: activityLabel(sess), place: sess.place, durationMin: sess.durationMin, usedMin, charged, endedAt }
+  return { activity: activityLabel(sess), place: sess.place, durationMin: sess.durationMin, usedMin, charged, endedAt, paid: sess.price, creditUsed: sess.creditUsed }
 }
 
 /** What the person pays now for a total: credit first, the rest by the payment method. */

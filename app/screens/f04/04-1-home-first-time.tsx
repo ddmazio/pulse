@@ -1,7 +1,7 @@
 import { BottomNav, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
-import { FirstName } from "../user-name"
+import { Greeting } from "../greeting"
 import { FirstCoverCard, ForYou, HowItWorksCard, STARTER_STORIES } from "./_home-cards"
 
 /**
@@ -11,18 +11,11 @@ import { FirstCoverCard, ForYou, HowItWorksCard, STARTER_STORIES } from "./_home
 export default function HomeFirstTime() {
   return (
     <PhoneScreen
-      left={<RoundButton icon="user" href={href("10-4")} aria-label="Profile" />}
+      left={<Greeting />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       nav={<BottomNav tab="home" />}
     >
-      <ScreenTitle
-        eyebrow={
-          <>
-            Hi, <FirstName />
-          </>
-        }
-        className="mb-1 gap-3"
-      >
+      <ScreenTitle className="mb-1 gap-3">
         Not covered yet
       </ScreenTitle>
       <FirstCoverCard />

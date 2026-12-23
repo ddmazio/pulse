@@ -1,7 +1,7 @@
 import { BottomNav, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
-import { FirstName } from "../user-name"
+import { Greeting } from "../greeting"
 import { ForYou, MonthCard, SuggestionCard } from "./_home-cards"
 
 /**
@@ -11,17 +11,12 @@ import { ForYou, MonthCard, SuggestionCard } from "./_home-cards"
 export default function HomeWithSuggestion() {
   return (
     <PhoneScreen
-      left={<RoundButton icon="user" href={href("10-4")} aria-label="Profile" />}
+      left={<Greeting />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       nav={<BottomNav tab="home" />}
      
     >
       <ScreenTitle
-        eyebrow={
-          <>
-            Hi, <FirstName />
-          </>
-        }
         muted="this month"
         className="mb-1 gap-3"
       >

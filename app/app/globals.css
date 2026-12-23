@@ -69,6 +69,7 @@
   --color-ground: var(--ground-fill);
   --color-ground-strong: var(--ground-strong);
   --color-surface-pending: var(--yellow-400);
+  --color-surface-covered: var(--indigo-500);
 
   /* ---- 3. shadcn roles ---- */
   --color-sidebar-ring: var(--sidebar-ring);

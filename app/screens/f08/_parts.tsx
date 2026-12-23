@@ -3,36 +3,47 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 import { eur, priceRule } from "@/lib/price"
-import { hhmm, mmss, sessionMinimum, usedPrice, useSessionView } from "@/lib/session-store"
+import { activityLabel, hhmm, mmss, sessionMinimum, usedPrice, useSessionView } from "@/lib/session-store"
 import { cn } from "cn"
-import { PulseLogo, RoundButton } from "@/components/pulse"
+import { RoundButton } from "@/components/pulse"
 import { withNumberFont } from "@/components/pulse/title-numbers"
 import { href } from "../types"
 
-/** "estado · protegido" pill: periwinkle surface + covered dot. */
+/** "Covered" pill in the sport's ground colour. */
 export function CoveredPill({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2 rounded-[20px] bg-surface-info px-3.5 py-[9px] text-[14px] leading-[1.32] font-semibold text-text-primary", className)}>
-      <span className="size-2.5 rounded-full bg-status-covered" />
+    <span className={cn("inline-flex items-center gap-2 rounded-full bg-ground px-3.5 py-[9px] text-[14px] leading-[1.32] font-semibold text-text-primary", className)}>
+      <span className="size-2.5 rounded-full bg-ground-strong" />
       Covered
     </span>
   )
 }
 
-/** Top row of an active session: covered pill, PULSE wordmark and SOS, all centred on one line. */
-export function SessionTopBar() {
+/**
+ * Top row while covered, on the blue screen: "You're covered" with the activity and place under
+ * it, and SOS on the right.
+ */
+export function SessionTopBar({ title = "You're covered", detail }: { title?: React.ReactNode; detail?: React.ReactNode }) {
+  const { session } = useSessionView()
   return (
-    <div className="mt-[30px] grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 md:mt-8">
-      <CoveredPill className="justify-self-start" />
-      <PulseLogo className="h-3.5 text-indigo-500" />
-      <RoundButton variant="sos" href={href("11-1")} aria-label="SOS" className="justify-self-end">
+    <div className="mt-[30px] flex shrink-0 items-center justify-between gap-3 text-text-inverse md:mt-8">
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-[15px] leading-[1.2] font-semibold">{title}</span>
+        <span className="truncate text-[13px] font-medium text-text-inverse-muted">
+          {detail ?? `${activityLabel(session)}, ${session.place}`}
+        </span>
+      </div>
+      <RoundButton variant="sos" href={href("11-1")} aria-label="SOS">
         SOS
       </RoundButton>
     </div>
   )
 }
 
-/** "anel de tempo": track ring + indigo progress arc from 12 o'clock clockwise, time centred. */
+/**
+ * Time ring. On the blue screen (tone "inverse") the track is faint white and the time left is
+ * solid white, with a dot where it ends; elsewhere indigo on a light track.
+ */
 export function TimerRing({
   size,
   stroke,
@@ -40,6 +51,7 @@ export function TimerRing({
   time,
   caption,
   timeSize,
+  tone = "inverse",
 }: {
   size: number
   stroke: number
@@ -47,32 +59,76 @@ export function TimerRing({
   time: string
   caption: string
   timeSize: number
+  tone?: "inverse" | "default"
 }) {
   const r = (size - stroke) / 2
   const c = 2 * Math.PI * r
+  const inv = tone === "inverse"
+  const a = 2 * Math.PI * progress - Math.PI / 2
   return (
     <div className="relative mx-auto shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-progress-track" />
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={Math.max(2, stroke / 4)} className={inv ? "stroke-white/30" : "stroke-progress-track"} />
         <circle
           cx={size / 2}
           cy={size / 2}
           r={r}
           fill="none"
           strokeWidth={stroke}
+          strokeLinecap="round"
           strokeDasharray={`${c * progress} ${c}`}
-          className="stroke-progress-fill"
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          className={inv ? "stroke-white" : "stroke-progress-fill"}
         />
+        {progress > 0.01 && progress < 0.999 && (
+          <circle cx={size / 2 + r * Math.cos(a)} cy={size / 2 + r * Math.sin(a)} r={stroke * 0.9} className={inv ? "fill-white" : "fill-indigo-500"} />
+        )}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
-        <p className="leading-[1.04] font-bold tracking-[-0.03em] tabular-nums" style={{ fontSize: timeSize }}>
+        <p className={cn("leading-[1.04] font-semibold tracking-[-0.03em] tabular-nums", inv && "text-text-inverse")} style={{ fontSize: timeSize }}>
           {time}
         </p>
-        <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">{caption}</p>
+        <p className={cn("text-[13px] leading-[1.32] font-medium", inv ? "text-text-inverse-muted" : "text-text-secondary")}>{caption}</p>
       </div>
     </div>
   )
 }
+
+/**
+ * Layout of every screen while covered: blue screen with the top row and the time ring, and a white
+ * sheet from the bottom with what the person can do. `nav` floats over the sheet (04.3).
+ */
+export function CoveredLayout({
+  top,
+  ring,
+  children,
+  nav,
+  ringSize = 260,
+}: {
+  top?: React.ReactNode
+  ring?: React.ReactNode
+  children: React.ReactNode
+  nav?: React.ReactNode
+  ringSize?: number
+}) {
+  const n = useSessionNumbers()
+  return (
+    <div className="relative mx-auto flex min-h-svh w-full max-w-[1920px] flex-col bg-surface-covered">
+      <div className={COLUMN}>{top ?? <SessionTopBar />}</div>
+      <div className="flex flex-1 items-center justify-center py-8">
+        {ring ?? (
+          <TimerRing size={ringSize} stroke={8} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={n.time.length > 5 ? 52 : 60} />
+        )}
+      </div>
+      <div className={cn("rounded-t-[32px] bg-surface-page pt-7", nav ? "pb-36" : "pb-[30px]")}>
+        <div className={cn(COLUMN, "flex flex-col gap-3")}>{children}</div>
+      </div>
+      {nav && <div className="pointer-events-none fixed inset-x-0 bottom-[30px] z-30 flex justify-center *:pointer-events-auto">{nav}</div>}
+    </div>
+  )
+}
+
+const COLUMN = "mx-auto w-full px-[24px] md:px-8 md:max-w-[640px] lg:max-w-[720px]"
 
 /** Dimmed background + bottom sheet (radius 32 top, handle, 24px gutter, 34px bottom). */
 export function BottomSheet({ children }: { children: React.ReactNode }) {
@@ -121,7 +177,7 @@ export function useSessionNumbers() {
   const v = useSessionView()
   // "So far": the share of the session total for the time elapsed (counts up with the clock).
   const spent = v.session.durationMin ? Math.round(((v.session.price * v.usedMin) / v.session.durationMin) * 100) / 100 : 0
-  // Ending now: billed for the minutes used, with the 1 h minimum (what the receipt charges).
+  // Ending now: billed for the minutes used, the first 30 always (what the receipt charges).
   const endNow = usedPrice(v.session, v.usedMin).total
   const minimum = Math.min(sessionMinimum(v.session, v.session.startTime ?? v.now), v.session.price || Infinity)
   return {

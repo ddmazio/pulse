@@ -1,37 +1,41 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
+import { BookOpenIcon, ChevronRightIcon, ClockIcon, HeadsetIcon, HeartIcon, PlayIcon, ShieldCheckIcon, TrophyIcon, WavesIcon, type LucideIcon } from "lucide-react"
 import { cn } from "cn"
+import { GroundArt, SportIcon } from "@/components/pulse"
+import { sportIconOf } from "@/components/pulse/ground-art"
 import { duration, eur } from "@/lib/price"
 import { activityLabel, sessionPrice, useClock, useStore } from "@/lib/session-store"
 import { href } from "../types"
 
 /**
- * 04.2 top: the one thing to do next. Last plan, ready to turn on again, with its price, so the
- * person can act without reading anything else.
+ * 04.2 top: the one thing to do next. The last plan on its sport's ground, ready to turn on again,
+ * with its price on the button, so the person can act without reading anything else.
  */
 export function SuggestionCard() {
   const { session } = useStore()
   const now = useClock()
   const price = sessionPrice(session, now).total
   return (
-    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-info px-5 pt-[18px] pb-5">
-      <div className="flex flex-col gap-1.5">
-        <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Same as last time?</span>
-        <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
+    <div className="relative flex min-h-[252px] flex-col justify-between overflow-hidden rounded-[28px] bg-ground p-[18px]">
+      <GroundArt activity={session.activity} />
+      <span className="relative flex size-11 items-center justify-center rounded-full bg-surface-card">
+        <SportIcon name={sportIconOf(session.activity)} />
+      </span>
+      <div className="relative flex flex-col gap-4">
+        <span className="max-w-[240px] text-[22px] leading-[1.15] font-semibold tracking-[-0.015em] text-balance">
           {activityLabel(session)} at {session.place}
         </span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info" suppressHydrationWarning>
-          {duration(session.durationMin)}, up to {eur(price)}. Ends on its own.
-        </span>
+        <Link
+          href={href("05-1")}
+          className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-surface-brand text-[16px] font-semibold text-text-inverse transition-colors hover:bg-indigo-600"
+          suppressHydrationWarning
+        >
+          Turn on for {duration(session.durationMin)}
+          <span className="text-[14px] font-medium opacity-75">up to {eur(price)}</span>
+        </Link>
       </div>
-      <Link
-        href={href("05-1")}
-        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-brand text-[16px] font-semibold text-text-inverse transition-colors hover:bg-surface-brand/90"
-      >
-        Turn on cover
-      </Link>
     </div>
   )
 }
@@ -44,46 +48,53 @@ const WEEKS = [
   { label: "Week 4", min: 120 },
 ]
 
-/** 04.2 middle: this month at a glance. One bar per week, so "3 of 4 weeks" can be seen, not decoded. */
+/**
+ * 04.2 middle: this month at a glance, one bar per week so "3 of 4 weeks" can be seen, not decoded,
+ * next to the credit the person has to spend (opens 04.4).
+ */
 export function MonthCard() {
+  const { credit } = useStore()
   const max = Math.max(...WEEKS.map((w) => w.min))
   const active = WEEKS.filter((w) => w.min > 0).length
   return (
-    <Link
-      href={href("10-1")}
-      className="flex flex-col gap-4 rounded-[28px] bg-surface-card px-5 py-[18px] transition-opacity hover:opacity-90"
-    >
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[17px] leading-[1.2] font-semibold">
-          {active} of {WEEKS.length} weeks active
+    <div className="grid grid-cols-[1fr_136px] gap-2.5">
+      <Link
+        href={href("10-1")}
+        className="flex flex-col justify-between gap-4 rounded-[28px] bg-surface-card p-[18px] transition-opacity hover:opacity-90"
+      >
+        <span className="text-[15px] leading-[1.2] font-semibold">
+          {active} of {WEEKS.length} weeks
         </span>
-        <span className="text-[13px] font-semibold text-text-secondary">History ›</span>
-      </div>
-      <div className="flex h-[92px] items-end gap-2.5" aria-hidden>
-        {WEEKS.map((w, i) => (
-          <div key={w.label} className="flex flex-1 flex-col items-center gap-1.5">
-            <span className="text-[13px] font-semibold text-text-secondary">{w.min ? duration(w.min) : "–"}</span>
-            <span
-              className={cn(
-                "w-full rounded-[8px]",
-                w.min === 0 ? "bg-surface-muted" : i === WEEKS.length - 1 ? "bg-progress-fill" : "bg-periwinkle-200"
-              )}
-              style={{ height: w.min ? Math.max(14, (w.min / max) * 56) : 8 }}
-            />
+        <div className="flex flex-col gap-1.5">
+          <div className="flex h-[60px] items-end gap-5" aria-hidden>
+            {WEEKS.map((w, i) => (
+              <span
+                key={w.label}
+                className={cn("w-6 rounded-[8px]", w.min === 0 ? "bg-surface-muted" : i === WEEKS.length - 1 ? "bg-indigo-950" : "bg-violet-500")}
+                style={{ height: w.min ? Math.max(14, (w.min / max) * 58) : 6 }}
+              />
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="-mt-2 flex gap-2.5 text-center text-[13px] font-semibold text-text-secondary" aria-hidden>
-        {WEEKS.map((w, i) => (
-          <span key={w.label} className="flex-1">
-            {i === WEEKS.length - 1 ? "This week" : w.label}
-          </span>
-        ))}
-      </div>
-      <p className="sr-only">
-        {WEEKS.map((w) => `${w.label}: ${w.min ? duration(w.min) : "no sessions"}`).join(". ")}
-      </p>
-    </Link>
+          <div className="flex gap-5 text-[13px] font-medium text-text-secondary" aria-hidden>
+            {WEEKS.map((w, i) => (
+              <span key={w.label} className="w-6 text-center">
+                {i + 1}
+              </span>
+            ))}
+          </div>
+        </div>
+        <p className="sr-only">{WEEKS.map((w) => `${w.label}: ${w.min ? duration(w.min) : "no sessions"}`).join(". ")}</p>
+      </Link>
+      <Link
+        href={href("04-4")}
+        className="flex flex-col justify-between rounded-[28px] bg-surface-info p-[18px] transition-opacity hover:opacity-90"
+      >
+        <span className="text-[15px] leading-[1.2] font-semibold">Credit</span>
+        <span className="text-[28px] leading-none font-semibold tracking-[-0.03em] tabular-nums" suppressHydrationWarning>
+          {eur(credit)}
+        </span>
+      </Link>
+    </div>
   )
 }
 
@@ -93,22 +104,18 @@ type Story = {
   kind: string
   title: string
   meta: string
-  image: string
-  alt: string
+  icon: LucideIcon
   to: string
 }
 
-const img = (id: string) => `https://images.unsplash.com/${id}?w=560&h=320&fit=crop&auto=format&q=70`
-
-/** Stories for the feed. Photos: Unsplash (free licence). Sport stories match the person's activity first. */
+/** Stories for the feed. Sport stories match the person's activity first. */
 const STORIES: Story[] = [
   {
     sport: "football",
     kind: "Football tips",
-    title: "Warm-ups that help prevent ankle sprains",
+    title: "Warm-ups that prevent ankle sprains",
     meta: "4 min read",
-    image: img("photo-1505250469679-203ad9ced0cb"),
-    alt: "A player juggling a football on grass",
+    icon: TrophyIcon,
     to: "06-2",
   },
   {
@@ -116,8 +123,7 @@ const STORIES: Story[] = [
     kind: "Cover guide",
     title: "What to do if you get hurt",
     meta: "Quick guide",
-    image: img("photo-1555301989-b1a6b0f1c0b0"),
-    alt: "One person helping another get up",
+    icon: HeartIcon,
     to: "11-1",
   },
   {
@@ -125,8 +131,7 @@ const STORIES: Story[] = [
     kind: "Your streak",
     title: "3 weeks in a row. Going for 4?",
     meta: "Your progress",
-    image: img("photo-1774793152589-29e2939ac23f"),
-    alt: "A man running along a park path",
+    icon: TrophyIcon,
     to: "10-1",
   },
   {
@@ -134,8 +139,7 @@ const STORIES: Story[] = [
     kind: "Surf conditions",
     title: "Swell coming to Ericeira this weekend",
     meta: "2 min read",
-    image: img("photo-1549625935-e40596ba38fb"),
-    alt: "A surfer riding a wave",
+    icon: WavesIcon,
     to: "05-1",
   },
 ]
@@ -150,8 +154,7 @@ export const STARTER_STORIES: Story[] = [
     kind: "Getting started",
     title: "How PULSE works in 30 seconds",
     meta: "0:30 video",
-    image: img("photo-1774793152589-29e2939ac23f"),
-    alt: "A man running along a park path",
+    icon: PlayIcon,
     to: "13-1",
   },
   {
@@ -159,8 +162,7 @@ export const STARTER_STORIES: Story[] = [
     kind: "Cover guide",
     title: "What’s covered, in plain English",
     meta: "Quick guide",
-    image: img("photo-1505250469679-203ad9ced0cb"),
-    alt: "A player juggling a football on grass",
+    icon: ShieldCheckIcon,
     to: "06-2",
   },
   {
@@ -168,8 +170,7 @@ export const STARTER_STORIES: Story[] = [
     kind: "Cover guide",
     title: "What to do if you get hurt",
     meta: "Quick guide",
-    image: img("photo-1555301989-b1a6b0f1c0b0"),
-    alt: "One person helping another get up",
+    icon: HeartIcon,
     to: "11-1",
   },
   {
@@ -177,31 +178,28 @@ export const STARTER_STORIES: Story[] = [
     kind: "Motivation",
     title: "First session? Start small, start today.",
     meta: "Tip",
-    image: img("photo-1549625935-e40596ba38fb"),
-    alt: "A surfer riding a wave",
+    icon: BookOpenIcon,
     to: "05-1",
   },
 ]
 
 /**
  * 04.1 top, for someone new: the same "one thing to do next" card as 04.2, but there is no last
- * plan yet, so it asks for the first one and says the two things that make it feel safe to try.
+ * plan yet, so it asks for the first one and says how cover is sold.
  */
 export function FirstCoverCard() {
   return (
-    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-info px-5 pt-[18px] pb-5">
-      <div className="flex flex-col gap-1.5">
-        <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Your first cover</span>
-        <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
+    <div className="relative flex flex-col gap-4 overflow-hidden rounded-[28px] bg-surface-info p-[18px]">
+      <span aria-hidden className="absolute -top-6 -right-10 size-[120px] rounded-full border-2 border-white/80" />
+      <div className="relative flex flex-col gap-2">
+        <span className="max-w-[230px] text-[22px] leading-[1.15] font-semibold tracking-[-0.015em] text-balance">
           Pick an activity, see the price first
         </span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">
-          At least 1h00, then by the minute. Ends on its own.
-        </span>
+        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">Buy 30-minute slots, up to 4 hours.</span>
       </div>
       <Link
         href={href("05-1")}
-        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-brand text-[16px] font-semibold text-text-inverse transition-colors hover:bg-surface-brand/90"
+        className="relative inline-flex h-14 items-center justify-center rounded-full bg-surface-brand text-[16px] font-semibold text-text-inverse transition-colors hover:bg-indigo-600"
       >
         Turn on cover
       </Link>
@@ -210,9 +208,9 @@ export function FirstCoverCard() {
 }
 
 const STEPS = [
-  { title: "Pick", text: "activity and time, see the price first" },
-  { title: "Turn on", text: "at least 1h00, then by the minute; switches off by itself" },
-  { title: "If you need it, ask for help", text: "112 first, then a person from our team" },
+  { icon: ClockIcon, title: "Pick", text: "Activity and time, see the price first" },
+  { icon: ShieldCheckIcon, title: "Turn on", text: "Buy 30-minute slots, up to 4 hours. Unused minutes after the first 30 come back as credit." },
+  { icon: HeadsetIcon, title: "If you need it, ask for help", text: "112 first, then a person from our team" },
 ]
 
 /** 04.1 middle: where 04.2 shows the month, someone new sees how it works, in three steps. */
@@ -220,24 +218,16 @@ export function HowItWorksCard() {
   return (
     <Link
       href={href("13-1")}
-      className="flex flex-col gap-4 rounded-[28px] bg-surface-card px-5 py-[18px] transition-opacity hover:opacity-90"
+      className="flex flex-col gap-4 rounded-[28px] bg-surface-card p-[18px] transition-opacity hover:opacity-90"
     >
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[17px] leading-[1.2] font-semibold">How it works</span>
-        <span className="text-[13px] font-semibold text-text-secondary">Help ›</span>
-      </div>
-      <ol className="flex flex-col gap-3">
-        {STEPS.map((step, i) => (
+      <span className="text-[17px] leading-[1.2] font-semibold">How it works</span>
+      <ol className="flex flex-col gap-4">
+        {STEPS.map((step) => (
           <li key={step.title} className="flex items-start gap-3">
-            <span
-              className={cn(
-                "flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold",
-                i === 0 ? "bg-surface-info text-text-primary" : "bg-surface-muted text-text-primary"
-              )}
-            >
-              {i + 1}
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-info text-text-primary">
+              <step.icon className="size-5" strokeWidth={1.75} aria-hidden />
             </span>
-            <span className="flex flex-col gap-0.5 pt-[3px]">
+            <span className="flex flex-col gap-0.5 pt-0.5">
               <span className="text-[15px] leading-[1.2] font-semibold">{step.title}</span>
               <span className="text-[13px] leading-[1.32] font-medium text-text-secondary">{step.text}</span>
             </span>
@@ -249,41 +239,38 @@ export function HowItWorksCard() {
 }
 
 /**
- * "For you": news-style cards with a photo. With no stories given (04.2) they are personalised to
- * the activity the person does; 04.1 passes the generic starter set, with no "Picked for you".
+ * "For you": a short list of guides and stories in one card, each with an icon, a line of detail
+ * and a chevron. With no stories given (04.2) they follow the person's activity first; 04.1 passes
+ * the starter set.
  */
-export function ForYou({ stories: given }: { stories?: Story[] } = {}) {
+export function ForYou({ stories: given, limit }: { stories?: Story[]; limit?: number } = {}) {
   const { session } = useStore()
   const mine = (s: Story) => !given && s.sport !== null && s.sport === activityLabel(session).toLowerCase()
-  const stories = given ?? [...STORIES.filter(mine), ...STORIES.filter((s) => !mine(s))]
+  const stories = (given ?? [...STORIES.filter(mine), ...STORIES.filter((s) => !mine(s))]).slice(0, limit ?? 3)
   return (
     <section aria-labelledby="for-you" className="flex flex-col gap-3">
       <h2 id="for-you" className="text-[17px] leading-[1.2] font-semibold">
         For you
       </h2>
-      <div className="-mx-[30px] flex snap-x scroll-px-[30px] gap-3 overflow-x-auto px-[30px] pb-1 [scrollbar-width:none]">
-        {stories.map((s) => (
-          <Link
-            key={s.title}
-            href={href(s.to)}
-            className="flex w-[236px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] bg-surface-card transition-opacity hover:opacity-90"
-          >
-            <div className="relative h-[132px] w-full bg-surface-muted">
-              <Image src={s.image} alt={s.alt} fill sizes="236px" className="object-cover" />
-              {mine(s) && (
-                <span className="absolute top-3 left-3 rounded-full bg-surface-card px-2.5 py-1 text-[13px] font-semibold text-text-primary">
-                  Picked for you
+      <ul className="flex flex-col rounded-[28px] bg-surface-card px-[18px] py-1.5">
+        {stories.map((s) => {
+          const I = s.icon
+          return (
+            <li key={s.title}>
+              <Link href={href(s.to)} className="flex items-center gap-3 py-3 transition-opacity hover:opacity-80">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-info">
+                  <I className="size-5" strokeWidth={1.75} aria-hidden />
                 </span>
-              )}
-            </div>
-            <div className="flex flex-1 flex-col gap-1.5 px-4 pt-3 pb-4">
-              <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary uppercase">{s.kind}</span>
-              <span className="text-[17px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">{s.title}</span>
-              <span className="mt-auto pt-1 text-[13px] font-medium text-text-secondary">{s.meta}</span>
-            </div>
-          </Link>
-        ))}
-      </div>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="text-[15px] leading-[1.2] font-semibold text-balance">{s.title}</span>
+                  <span className="text-[13px] font-medium text-text-secondary">{s.meta}</span>
+                </span>
+                <ChevronRightIcon className="size-5 shrink-0 text-text-secondary" aria-hidden />
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }

@@ -2,6 +2,7 @@ import * as React from "react"
 import { cn } from "cn"
 import { PulseLogo } from "@/components/pulse/pulse-logo"
 import { ScreenHeader } from "@/components/pulse/screen-header"
+import { SportScope } from "./sport-scope"
 
 /**
  * A PULSE screen, laid out from the 390×844 Figma frames (Section 1, 254:4964) and made responsive:
@@ -53,10 +54,11 @@ function PhoneScreen({
   footer,
   nav,
   header = true,
-  logo = true,
+  logo = false,
   pinFooter = false,
   className,
   contentClassName,
+  sport,
 }: {
   tone?: Tone
   left?: React.ReactNode
@@ -73,10 +75,13 @@ function PhoneScreen({
   pinFooter?: boolean
   className?: string
   contentClassName?: string
+  /** ground colour for the screen; by default the activity of the current session */
+  sport?: string
 }) {
   const dark = tone === "inverse" || tone === "brand" || tone === "accent"
   const logoEl = <PulseLogo className={cn("h-3.5", dark ? "text-text-inverse" : "text-indigo-500")} />
   return (
+    <SportScope sport={sport} className="contents">
     <div
       data-tone={tone}
       className={cn(
@@ -109,7 +114,7 @@ function PhoneScreen({
           "[&>[data-slot=screen-title]]:mb-2 [&>[data-slot=screen-title]+p]:-mt-2",
           !pinFooter && "md:flex-none",
           // room for the floating nav (bar + raised button) plus 16px, so nothing sits under it
-          nav ? "pb-44" : "pb-6 md:pb-8",
+          nav ? "pb-32" : "pb-6 md:pb-8",
           // room for the fade above a pinned footer, so the last message isn't faded
           pinFooter && "pb-10 md:pb-10",
           contentClassName
@@ -147,11 +152,12 @@ function PhoneScreen({
         />
       )}
       {nav && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-[54px] z-30 flex justify-center *:pointer-events-auto">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[30px] z-30 flex justify-center *:pointer-events-auto">
           {nav}
         </div>
       )}
     </div>
+    </SportScope>
   )
 }
 

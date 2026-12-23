@@ -2,63 +2,44 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { BottomNav, InfoCard, RoundButton, ScreenTitle } from "@/components/pulse"
-import { PhoneScreen } from "@/components/screen/phone-screen"
-import { activityLabel } from "@/lib/session-store"
+import { ChevronRightIcon, ShieldCheckIcon } from "lucide-react"
+import { BottomNav, SecondaryButton } from "@/components/pulse"
+import { SportScope } from "@/components/screen/sport-scope"
 import { href } from "../types"
-import { useAutoEndRedirect, useSessionNumbers } from "../f08/_parts"
+import { CoveredLayout, useAutoEndRedirect, useSessionNumbers } from "../f08/_parts"
 
-/** 04.3 Home · covered · Figma 254:2559 */
+/** 04.3 Home · covered. The whole screen turns blue while cover is on; the time left leads. */
 export default function HomeCovered() {
   const n = useSessionNumbers()
   useAutoEndRedirect()
-
   return (
-    <PhoneScreen
-      left={<RoundButton icon="user" href={href("10-4")} aria-label="Profile" />}
-      right={
-        <RoundButton variant="sos" href={href("11-1")} aria-label="SOS">
-          SOS
-        </RoundButton>
-      }
-      nav={<BottomNav tab="home" covered actionHref={href("08-1")} />}
-    >
-      <p className="flex items-center gap-2 text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">
-        <span className="size-2 rounded-full bg-status-covered" aria-hidden />
-        {activityLabel(n.session)} at {n.session.place}
-      </p>
-      <ScreenTitle>You&apos;re covered</ScreenTitle>
-      <InfoCard variant="brand" overline={<LiveOverline>Time left</LiveOverline>}>
-        <span className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{n.time}</span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">Until {n.end}, {n.spentLabel} so far</span>
-      </InfoCard>
-      <div className="flex gap-2">
-        <Link
-          href={href("08-2")}
-          className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-accent text-[16px] font-semibold text-text-on-accent transition-colors hover:bg-indigo-600"
-        >
-          Extend
+    <SportScope>
+      <CoveredLayout nav={<BottomNav tab="home" covered actionHref={href("08-1")} />}>
+        <p className="text-center text-[14px] font-medium text-text-secondary" suppressHydrationWarning>
+          Until {n.end}, {n.endNowLabel} so far
+        </p>
+        <div className="flex gap-2">
+          <Link
+            href={href("08-2")}
+            className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-accent text-[16px] font-semibold text-text-on-accent transition-colors hover:bg-indigo-600"
+          >
+            Extend
+          </Link>
+          <SecondaryButton href={href("08-1")} className="flex-1">
+            View session
+          </SecondaryButton>
+        </div>
+        <Link href={href("06-2")} className="flex items-center gap-3 py-2 transition-opacity hover:opacity-80">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-info">
+            <ShieldCheckIcon className="size-5" strokeWidth={1.75} aria-hidden />
+          </span>
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="text-[15px] font-semibold">What&apos;s covered now</span>
+            <span className="text-[13px] font-medium text-text-secondary">Treatment and gear</span>
+          </span>
+          <ChevronRightIcon className="size-5 text-text-secondary" aria-hidden />
         </Link>
-        <Link
-          href={href("08-1")}
-          className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-muted text-[16px] font-semibold text-text-primary transition-opacity hover:opacity-90"
-        >
-          View session
-        </Link>
-      </div>
-      <InfoCard title="What's covered now" titleSize={17} description="Treatment and gear. Tap to see." href={href("06-2")} />
-    </PhoneScreen>
-  )
-}
-
-function LiveOverline({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2">
-      <span className="relative flex size-2" aria-hidden>
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-surface-accent opacity-75" />
-        <span className="relative inline-flex size-2 rounded-full bg-surface-accent" />
-      </span>
-      {children}
-    </span>
+      </CoveredLayout>
+    </SportScope>
   )
 }

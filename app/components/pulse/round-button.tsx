@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import { PhoneIcon } from "lucide-react"
 import { Icon, type IconName } from "./icon"
 import { LinkOrButton, type LinkOrButtonProps } from "./link-or-button"
 
@@ -15,9 +16,10 @@ const roundButtonVariants = cva(
         inverse: "size-11 bg-surface-inverse-raised text-text-inverse hover:bg-indigo-500",
         // SOS: a red-tinted pill the height of the other header buttons, mirroring the "Covered" pill:
         // easy to find, without shouting over the screen
-        sos: "h-11 gap-2 px-4 bg-surface-danger-subtle text-[14px] font-bold tracking-[0.04em] text-text-danger hover:bg-[color-mix(in_oklch,var(--surface-danger-subtle),black_6%)] before:size-2 before:rounded-full before:bg-surface-danger before:content-['']",
-        minus: "size-12 bg-surface-muted text-[20px] text-text-primary hover:bg-[color-mix(in_oklch,var(--surface-muted),black_5%)]",
-        plus: "size-12 bg-surface-accent text-[20px] text-text-on-accent hover:bg-indigo-600",
+        // SOS: a white pill with a red phone, the same on every screen, easy to find without shouting
+        sos: "h-11 gap-2 px-4 bg-surface-card text-[15px] font-semibold text-text-danger hover:bg-surface-danger-subtle [&>svg]:size-[18px]",
+        minus: "size-12 bg-surface-card text-[20px] text-text-primary hover:bg-[color-mix(in_oklch,var(--surface-muted),black_5%)]",
+        plus: "size-12 bg-surface-card text-[20px] text-text-primary hover:bg-surface-subtle",
       },
     },
     defaultVariants: { variant: "default" },
@@ -37,6 +39,7 @@ function RoundButton({
       className={cn(roundButtonVariants({ variant }), className)}
       {...props}
     >
+      {variant === "sos" && <PhoneIcon aria-hidden strokeWidth={2} />}
       {icon ? <Icon name={icon} /> : children}
     </LinkOrButton>
   )

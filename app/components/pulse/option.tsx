@@ -21,7 +21,7 @@ function Option({
       data-slot="option"
       className={cn(
         "group/option flex h-14 w-full items-center gap-3 rounded-[20px] border-[1.5px] border-transparent bg-surface-card px-4 text-left type-body-m text-text-primary outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40",
-        "data-checked:border-control-on data-disabled:bg-surface-subtle data-disabled:text-gray-500",
+        "data-checked:bg-ground data-disabled:bg-surface-subtle data-disabled:text-gray-500",
         className
       )}
       {...props}

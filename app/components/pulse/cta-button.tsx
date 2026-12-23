@@ -5,7 +5,7 @@ import { LinkOrButton, type LinkOrButtonProps } from "./link-or-button"
 
 /** v2/CTA · 64px pill, label left (17 semibold) and value right (15 medium). */
 const ctaVariants = cva(
-  "group/cta inline-flex h-16 w-full shrink-0 items-center justify-between gap-3.5 rounded-full px-6 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:bg-surface-muted disabled:text-gray-500",
+  "group/cta inline-flex h-16 w-full shrink-0 items-center justify-center gap-3 rounded-full px-6 text-center outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:bg-surface-muted disabled:text-gray-500",
   {
     variants: {
       variant: {
@@ -13,7 +13,7 @@ const ctaVariants = cva(
         brand: "bg-surface-brand text-text-inverse hover:bg-surface-brand/90",
         accent: "bg-surface-accent text-text-on-accent hover:bg-indigo-600",
         /** Ends / cancels something · yellow */
-        end: "bg-surface-warning text-indigo-950 hover:bg-surface-warning/85",
+        end: "bg-surface-info text-indigo-500 hover:bg-periwinkle-200/70",
         danger: "bg-surface-danger text-text-inverse hover:bg-red-700",
         /** On dark screens (Welcome): white pill, navy text */
         inverse: "justify-center bg-surface-card text-text-primary hover:bg-surface-subtle",
@@ -32,9 +32,9 @@ function CtaButton({
 }: LinkOrButtonProps & VariantProps<typeof ctaVariants> & { price?: React.ReactNode }) {
   return (
     <LinkOrButton data-slot="cta" className={cn(ctaVariants({ variant }), className)} {...props}>
-      <span className={cn("flex-1 text-[17px] leading-[1.32] font-semibold", price == null && "text-center")}>{children}</span>
+      <span className="text-[17px] leading-[1.32] font-semibold">{children}</span>
       {price != null && (
-        <span className="text-[15px] font-medium text-text-inverse-muted group-disabled/cta:text-gray-500">
+        <span className="text-[15px] font-medium opacity-75 group-disabled/cta:text-gray-500">
           {price}
         </span>
       )}
@@ -42,12 +42,12 @@ function CtaButton({
   )
 }
 
-/** v2/Botão secundário · 56px outlined pill. */
+/** Secondary button · 56px soft blue pill. */
 function SecondaryButton({ className, ...props }: LinkOrButtonProps) {
   return (
     <LinkOrButton
       className={cn(
-        "inline-flex h-14 w-full shrink-0 items-center justify-center rounded-full border-[1.5px] border-indigo-950 text-[16px] font-semibold text-text-primary outline-none transition-colors hover:bg-surface-muted focus-visible:ring-3 focus-visible:ring-ring/40 disabled:border-border disabled:text-gray-500",
+        "inline-flex h-14 w-full shrink-0 items-center justify-center rounded-full bg-surface-info text-[16px] font-semibold text-indigo-500 outline-none transition-colors hover:bg-periwinkle-200/70 focus-visible:ring-3 focus-visible:ring-ring/40 disabled:bg-surface-muted disabled:text-gray-500",
         className
       )}
       {...props}

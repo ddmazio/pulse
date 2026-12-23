@@ -4,14 +4,13 @@ import * as React from "react"
 import Link from "next/link"
 import { cn } from "cn"
 import { Icon } from "./icon"
-import { HoldToStop } from "./hold-to-stop"
 import { historyId, useHomeId, useStore } from "@/lib/session-store"
 
 /**
- * v2/Nav · floating navy bar: Home · Turn on (shield ✓, blue) or Covered (shield ✓, light blue, hold to stop) · History.
- * Every item has a visible label, not only an icon.
- * The main action is a 92px button raised above the bar; an empty slot keeps it clear of the side buttons.
- * Home goes to the covered home (04.3) during a session and to 04.1 otherwise, unless homeHref is given.
+ * Nav · a white floating bar: Home · Turn on (or Covered) · History. Every item has a visible label.
+ * The middle item is a pill: light blue "Turn on", or the sport's ground colour with "Covered"
+ * during a session, which opens the session. On the first Home it is filled blue, the one action
+ * there. Home goes to the covered home (04.3) during a session and to 04.1 otherwise.
  */
 function BottomNav({
   tab = "home",
@@ -19,6 +18,7 @@ function BottomNav({
   homeHref,
   actionHref: actionProp,
   historyHref,
+  strong = false,
   className,
 }: {
   tab?: "home" | "history" | "none"
@@ -26,47 +26,51 @@ function BottomNav({
   homeHref?: string
   actionHref?: string
   historyHref?: string
+  /** filled blue middle pill (first Home, where turning on is the one thing to do) */
+  strong?: boolean
   className?: string
 }) {
   const home = useHomeId()
   const store = useStore()
   const historyLink = historyHref ?? `/s/${historyId(store)}`
-  // Without an explicit state, follow the session: covered during an active session.
   const covered = coveredProp ?? home === "04-3"
   const actionHref = actionProp ?? (covered ? "/s/08-1" : "/s/05-1")
   const homeLink = homeHref ?? `/s/${home}`
   const side = (active: boolean) =>
-    cn("group/nav flex w-16 flex-col items-center gap-1 text-[13px] leading-none font-semibold transition-colors", active ? "text-text-inverse" : "text-text-inverse-muted hover:text-text-inverse")
-  const dot = (active: boolean) =>
-    cn("flex size-10 items-center justify-center rounded-full bg-white transition-colors", active ? "text-indigo-950" : "text-indigo-500 group-hover/nav:text-indigo-950")
+    cn(
+      "flex w-16 flex-col items-center gap-1 rounded-full py-1 text-[12px] leading-none transition-colors",
+      active ? "font-semibold text-text-primary" : "font-medium text-text-secondary hover:text-text-primary"
+    )
   return (
     <nav
       aria-label="Main"
-      className={cn("relative flex items-center rounded-full bg-surface-inverse px-3 py-2", className)}
+      data-sport={covered ? store.session.activity : undefined}
+      className={cn(
+        "flex w-[342px] max-w-[calc(100vw-48px)] items-center justify-between rounded-full bg-surface-card p-2 shadow-[0_8px_24px_rgb(0_15_61/0.08)]",
+        className
+      )}
     >
       <Link href={homeLink} aria-current={tab === "home" ? "page" : undefined} className={side(tab === "home")}>
-        <span className={dot(tab === "home")}>
-          <Icon name="home" />
-        </span>
+        <Icon name="home" />
         Home
       </Link>
-      <span aria-hidden className="w-[108px] shrink-0" />
-      {covered ? (
-        <HoldToStop href={actionHref} />
-      ) : (
-        <Link
-          href={actionHref}
-          aria-label="Turn on cover"
-          className="absolute top-1/2 left-1/2 flex size-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full bg-surface-accent text-text-on-accent ring-[6px] ring-surface-page transition-colors hover:bg-indigo-600"
-        >
-          <Icon name="shield" box={34} />
-          <span className="text-[13px] leading-none font-semibold">Turn on</span>
-        </Link>
-      )}
+      <Link
+        href={actionHref}
+        aria-label={covered ? "Covered, open your session" : "Turn on cover"}
+        className={cn(
+          "flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors",
+          covered
+            ? "bg-ground text-text-primary hover:brightness-95"
+            : strong
+              ? "bg-surface-accent text-text-on-accent hover:bg-indigo-600"
+              : "bg-surface-info text-indigo-500 hover:bg-periwinkle-200/70"
+        )}
+      >
+        <Icon name="shield" box={20} />
+        {covered ? "Covered" : "Turn on"}
+      </Link>
       <Link href={historyLink} aria-current={tab === "history" ? "page" : undefined} className={side(tab === "history")}>
-        <span className={dot(tab === "history")}>
-          <Icon name="history" />
-        </span>
+        <Icon name="history" />
         History
       </Link>
     </nav>
