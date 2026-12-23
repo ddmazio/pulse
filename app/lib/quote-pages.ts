@@ -57,7 +57,7 @@ export { GEAR, MIN_MINUTES, MIN_SESSION_PRICE, RISK_LEVEL_FACTOR, SPORT, ZONE, e
 /** The pricing rules in plain sentences, shared by /quote and /llms.txt. */
 export const RULES = [
   `You pay only for the minutes you're covered: about ${eur(pricePerMinute())} a minute before risk.`,
-  `Every session is billed for at least ${MIN_MINUTES} minutes and costs at least ${eur(MIN_SESSION_PRICE)}.`,
+  `Cover is sold in 30-minute slots, up to 4 hours. The first ${MIN_MINUTES} minutes are always charged.`,
   `The sport's risk multiplies the price: low risk x${RISK_LEVEL_FACTOR.low}, medium x${RISK_LEVEL_FACTOR.medium}, high x${RISK_LEVEL_FACTOR.high}.`,
   `Starting at dusk or dawn (18:00 to 22:00, or 6:00 to 8:00) costs x${hourFactor(18)}; at night (22:00 to 6:00) x${hourFactor(23)}.`,
   `Place: ${ZONES.map((z) => `${z.label.toLowerCase()} x${ZONE[z.id].factor}`).join(", ")}.`,

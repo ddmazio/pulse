@@ -1,6 +1,6 @@
 /**
  * The one price function for every screen (simulator, Turn on, Quote, Payment, session, receipt).
- * Rule from lib/pricing (per-minute rate, risk ×1/×3/×9, dark hours, gear fee, 1 h and €2.50 minimums).
+ * Rule from lib/pricing (per-minute rate, risk ×1/×3/×9, dark hours, gear fee, first 30 minutes always charged).
  * Every amount is rounded to cents first, so the breakdown always adds up to the total exactly.
  */
 import {
@@ -117,26 +117,26 @@ export function duration(min: number) {
 export const COVER_LIMITS = { treatment: 5000, disability: 25000 } as const
 export const eur0 = (n: number) => `€${n.toLocaleString("en-GB")}`
 
-/** What a session costs at least (ending early never goes below it): 1 h of cover, never under €2.50. */
+/** What a session costs at least (ending early never goes below it): the first 30 minutes. */
 export function minimumPrice(args: Omit<Parameters<typeof calculatePrice>[0], "durationMin">) {
   return calculatePrice({ ...args, durationMin: 0 }).total
 }
 
 /**
  * The one pricing rule, said the same way on every screen. The slot price is paid up front and is the
- * most you pay; ending early charges the minutes used, never below the minimum; the rest comes back as
- * credit. When the slot price is the minimum itself, ending early doesn't lower it, and we say so.
+ * most you pay; ending early charges the minutes used, but the first 30 are always charged; the rest
+ * comes back as credit. A 30-minute session can't get cheaper, and we say so.
  */
 export function priceRule(most: number, minimum: number) {
   const fixed = most <= minimum
   return {
     fixed,
     /** caption under a big price */
-    label: fixed ? "minimum price" : "most you pay",
+    label: fixed ? "fixed price" : "most you pay",
     /** short tag next to the price */
-    tag: fixed ? "Same if you end early" : `Minimum ${eur(minimum)}`,
+    tag: fixed ? "Same if you end early" : `First 30 min ${eur(minimum)}`,
     sentence: fixed
-      ? `${eur(most)} is the minimum for a session, so ending early doesn't lower it.`
-      : `Pay by the minute: at least ${eur(minimum)}, at most ${eur(most)}. Unused minutes come back as credit.`,
+      ? `${eur(most)} covers 30 minutes, the shortest slot, so ending early doesn't lower it.`
+      : `${eur(most)} is the most you pay. The first 30 minutes are always charged. Unused minutes after the first 30 come back as credit.`,
   }
 }

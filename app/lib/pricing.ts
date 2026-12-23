@@ -1,17 +1,19 @@
 /**
- * Pay-per-minute pricing (benchmarks: Zego, Cuvva, Trov — daily rate sliced into minutes,
- * with a minimum charge of 1 hour of cover).
+ * Pricing in 30-minute slots (benchmarks: Zego, Cuvva, Trov, daily rate sliced into minutes).
+ * The person pays the whole slot up front. Ending early charges the minutes used, but the first
+ * 30 minutes are always charged. There is no price floor.
  *
  * pricePerMinute = dailyRate x (1 + margin) / 24 / 60
  * base           = pricePerMinute x max(minutes, MIN_MINUTES)
  * withSport      = base x SPORT_RISK[sport]              (each level is 3x the previous)
  * withConditions = withSport x hourFactor x zoneFactor   (adverse conditions)
- * total          = max(withConditions + sum(fixed gear fee), MIN_SESSION_PRICE)
+ * total          = withConditions + sum(fixed gear fee)
  */
 export const BASE_DAILY_RATE = 15 // EUR per day, risk factor 1 baseline
 export const MARGIN = 0.5 // always applied on top of the daily rate
-export const MIN_MINUTES = 60
-export const MIN_SESSION_PRICE = 2.5 // EUR, floor for any session
+/** The first 30 minutes are always charged (one slot). */
+export const MIN_MINUTES = 30
+export const MIN_SESSION_PRICE = 0 // EUR, no price floor
 /** From the lab price rule (micro_seguros_price.py): cover is sold in 30-minute slots, at most 4 h. */
 export const SLOT_MINUTES = 30
 export const MAX_MINUTES = 240

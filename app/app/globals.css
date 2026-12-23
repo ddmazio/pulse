@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * PULSE · Ink & Coral design system
- * Source: Figma ZSRSbjS30hv1TNxJiztdG4, "Design System · Ink & Coral" (219:309)
+ * PULSE design system, Ellen's redesign
+ * Colours, radii and sport grounds: Figma warsHXGqZvbd8FkGduFS7l, page NEW (36:536).
+ * Type stays the live one: Geist for text, GCMOX for titles.
  * 1. Primitives (raw palette)   2. PULSE semantic roles   3. shadcn role mapping
  */
 
@@ -65,6 +66,9 @@
   --color-progress-fill: var(--progress-fill);
   --color-progress-track: var(--progress-track);
   --color-status-covered: var(--status-covered);
+  --color-ground: var(--ground-fill);
+  --color-ground-strong: var(--ground-strong);
+  --color-surface-pending: var(--yellow-400);
 
   /* ---- 3. shadcn roles ---- */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -103,34 +107,34 @@
    shadcn sm→8, md→14, lg/xl/2xl→22, 3xl→28, 4xl→pill */
   --radius-xs: 8px;
   --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-md: 20px;
   --radius-lg: var(--radius); /* 22 */
-  --radius-xl: 22px;
-  --radius-2xl: 22px;
-  --radius-3xl: 28px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
   --radius-4xl: 9999px;
 }
 
 :root {
   /* Primitives */
-  --gray-700: #4a5266;
-  --gray-600: #5f6270;
-  --gray-500: #82848a;
-  --slate-200: #bdc3cf;
+  --gray-700: #474e68;
+  --gray-600: #565d78;
+  --gray-500: #7d839c;
+  --slate-200: #dce3fa;
   --white: #ffffff;
-  --sand-50: #f5f4f0;
-  --sand-100: #f0eee9;
-  --sand-200: #e3e1dc;
-  --periwinkle-200: #c9dafa;
-  --yellow-400: #ffd84d;
+  --sand-50: #eef1fc;
+  --sand-100: #f2f4fa;
+  --sand-200: #e3e8f5;
+  --periwinkle-200: #dce3fa;
+  --yellow-400: #ffe3a3;
   --red-700: #ca2c35;
   --red-600: #d62f38;
   --red-200: #f5c9cb;
-  --violet-500: #7b5ce6;
+  --violet-500: #b9c7f5;
   --indigo-500: #002ec6;
   --indigo-600: #0026a2;
   --indigo-700: #002396;
-  --indigo-800: #001a75;
+  --indigo-800: #1c2a63;
   --indigo-950: #000f3d;
 
   /* PULSE semantic roles */
@@ -162,6 +166,10 @@
   --progress-track: var(--sand-200);
   --status-covered: var(--violet-500);
 
+  /* Sport grounds: the colour of the place the sport is played on. Set data-sport on any wrapper. */
+  --ground-fill: #dce3fa;
+  --ground-strong: #b9c7f5;
+
   /* shadcn mapping */
   --background: var(--surface-page);
   --foreground: var(--text-primary);
@@ -186,7 +194,7 @@
   --chart-3: var(--violet-500);
   --chart-4: var(--yellow-400);
   --chart-5: var(--gray-500);
-  --radius: 22px;
+  --radius: 28px;
   --sidebar: var(--surface-card);
   --sidebar-foreground: var(--text-primary);
   --sidebar-primary: var(--surface-brand);
@@ -196,6 +204,14 @@
   --sidebar-border: var(--border-subtle);
   --sidebar-ring: var(--indigo-500);
 }
+
+[data-sport="football"] { --ground-fill: #c5eb8f; --ground-strong: #8cc63f; }
+[data-sport="running"] { --ground-fill: #ffb8a0; --ground-strong: #f0764f; }
+[data-sport="cycling"] { --ground-fill: #d6cdf8; --ground-strong: #9c8be8; }
+[data-sport="hiking"] { --ground-fill: #f0cf9b; --ground-strong: #d39a3f; }
+[data-sport="walking"] { --ground-fill: #bde7d3; --ground-strong: #4db58a; }
+[data-sport="surfing"] { --ground-fill: #aeddf2; --ground-strong: #5bb5dc; }
+[data-sport="other"] { --ground-fill: #dce3fa; --ground-strong: #b9c7f5; }
 
 /* PULSE is light-only; dark is a fallback built from the inverse (navy) surfaces. */
 .dark {

@@ -1,6 +1,5 @@
 import {
   MIN_MINUTES,
-  MIN_SESSION_PRICE,
   SPORT,
   ZONE,
   eur,
@@ -42,7 +41,7 @@ How to answer:
 - For a claim or an accident, say a person from the team can help and suggest "Talk to a person".
 
 Facts about PULSE:
-- Price: billed by the minute (about ${eur(pricePerMinute())} a minute before risk), with a minimum of ${MIN_MINUTES} minutes and never less than ${eur(MIN_SESSION_PRICE)} a session. The price goes up with the sport's risk (medium is 3x low, high is 9x low), at dusk or dawn (x1.25) and at night (x1.5), and by place (${zones}).
+- Price: billed by the minute (about ${eur(pricePerMinute())} a minute before risk), sold in 30-minute slots up to 4 hours and paid up front. The first ${MIN_MINUTES} minutes are always charged; unused minutes after that come back as credit, with no expiry date. If they open a claim, the credit from that session is on hold until the decision. The price goes up with the sport's risk (medium is 3x low, high is 9x low), at dusk or dawn (x1.25) and at night (x1.5), and by place (${zones}).
 - Sports: ${sports}.
 - Example prices:
 ${examples}
