@@ -3,13 +3,15 @@
 import * as React from "react"
 import Link from "next/link"
 import { cn } from "cn"
-import { SportIcon, type SportName, ActivityTile, CtaButton, RoundButton } from "@/components/pulse"
-import { DurationCard, PriceBar, RiskCard, Toggle } from "../turn-on-parts"
+import { SportIcon, type SportName, ActivityTile, CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
+import { DurationCard, RiskCard, Toggle } from "../turn-on-parts"
+import { EstimateCard } from "../estimate-card"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import {
   ACTIVITIES,
   RISK_LABEL,
   calculatePrice,
+  duration,
   eur,
   gearFor,
   gearName,
@@ -67,17 +69,14 @@ export default function TurnOn() {
       title="Turn on"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
-        <PriceBar
-          price={paid.toPay}
-          note={paid.applied > 0 ? `${eur(paid.applied)} credit used` : undefined}
-          under={rule.fixed ? rule.tag : `${eur(q.total)} at most`}
-          action={<CtaButton href={href("05-4")} className="h-14">See quote</CtaButton>}
-        />
+        <CtaButton href={href("05-4")} price={eur(paid.toPay)}>
+          See quote
+        </CtaButton>
       }
     >
-      <h1 className="sr-only">
-        {activityLabel(session)} at {session.place}
-      </h1>
+      <ScreenTitle size={32} muted={`at ${session.place}`}>
+        {activityLabel(session)}
+      </ScreenTitle>
       <div className="flex justify-between">
         {byFit(ACTIVITIES, (a) => a, place).map((a) => (
           <ActivityTile
@@ -132,6 +131,14 @@ export default function TurnOn() {
         )}
         <RiskCard risk={risk} label={RISK_LABEL[risk]} note={RISK_NOTE[activity].replace(/^./, (c) => c.toUpperCase())} />
       </div>
+      <EstimateCard
+        title={activityLabel(session)}
+        when={`${duration(minutes)}, until ${hhmm(now + minutes * 60000)}`}
+        total={q.total}
+        toPay={paid.applied > 0 ? paid.toPay : undefined}
+        label={rule.label}
+        tags={[...(paid.applied > 0 ? [`${eur(paid.applied)} credit applied`] : []), rule.tag]}
+      />
       {choosing && (
         <PlacesSheet
           value={session.place}
