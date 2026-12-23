@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { ClockIcon } from "lucide-react"
+import { GroundArt, PulseLogo } from "@/components/pulse"
 import { hhmm } from "@/lib/session-store"
 import { PlanSummary } from "../user-name"
 import { useSessionNumbers } from "./_parts"
@@ -20,13 +22,13 @@ export default function LockScreen() {
       contentClassName="pt-3 gap-2.5"
     >
       <p
-        className="text-center text-[72px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums"
+        className="text-center text-[72px] leading-[1.04] font-semibold tracking-[-0.03em] tabular-nums"
         suppressHydrationWarning
       >
         {hhmm(n.now)}
       </p>
       <p
-        className="text-center text-[12px] leading-[1.32] font-medium text-text-inverse-muted"
+        className="order-first text-center text-[14px] leading-[1.32] font-medium text-text-inverse-muted"
         suppressHydrationWarning
       >
         {new Date(n.now).toLocaleDateString("en-GB", {
@@ -66,31 +68,31 @@ export default function LockScreen() {
       )}
 
       {n.active && (
-        <>
+        <div className="mt-auto flex flex-col gap-2.5 pb-2">
           <Link
             href={href("08-1")}
-            className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] transition-opacity hover:opacity-90"
+            className="relative flex flex-col gap-1 overflow-hidden rounded-[28px] bg-surface-covered p-[18px] transition-opacity hover:opacity-90"
           >
-            <p className={overline}>PULSE live activity</p>
-            <p className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">
-              {n.time}
-            </p>
-            <p className="flex items-center gap-1.5 text-[14px] leading-[1.32] font-medium text-text-inverse-muted">
-              <span className="size-2 rounded-full bg-periwinkle-200" />
+            <GroundArt activity={n.session.activity} className="opacity-40" />
+            <PulseLogo className="relative h-4 w-fit self-start text-text-inverse" />
+            <p className="relative mt-1 text-[40px] leading-[1.04] font-semibold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</p>
+            <p className="relative text-[14px] leading-[1.32] font-medium text-text-inverse-muted" suppressHydrationWarning>
               Covered, {n.endNowLabel} so far. SOS in 1 tap.
             </p>
           </Link>
-
           <Link
             href={href("08-2")}
-            className="flex flex-col gap-1.5 rounded-[28px] bg-surface-inverse-raised p-[18px] leading-[1.32] transition-opacity hover:opacity-90"
+            className="flex items-center gap-3 rounded-[24px] bg-surface-card p-4 leading-[1.32] text-text-primary transition-opacity hover:opacity-90"
           >
-            <p className={overline}>PULSE IN 15 MIN</p>
-            <p className="text-[14px] font-medium">
-              Your cover ends at {n.end}. Want to extend?
-            </p>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ground">
+              <ClockIcon className="size-5" strokeWidth={1.75} aria-hidden />
+            </span>
+            <span className="flex flex-col">
+              <span className="text-[15px] font-semibold">Your cover ends in 15 min</span>
+              <span className="text-[13px] font-medium text-text-secondary">It ends at {n.end}. Want to extend?</span>
+            </span>
           </Link>
-        </>
+        </div>
       )}
     </PhoneScreen>
   )

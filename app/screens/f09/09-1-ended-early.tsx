@@ -1,6 +1,7 @@
 "use client"
 
-import { CtaButton, Icon, InfoCard, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
+import { CtaButton, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
+import { StatCards } from "../stat-cards"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { eur } from "@/lib/price"
 import { activityLabel, clearSession, sessionMinimum, usedPrice, useSessionView } from "@/lib/session-store"
@@ -31,21 +32,16 @@ export default function EndedEarly() {
         </>
       }
     >
-      <div className="flex size-24 items-center justify-center rounded-full bg-surface-info text-surface-brand">
-        <Icon name="check" box={44} />
-      </div>
-      <ScreenTitle size={44}>Cover ended</ScreenTitle>
+      <ScreenTitle>Cover ended</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         {activityLabel(session)} at {session.place}
       </p>
-      <div className="flex gap-2">
-        <InfoCard variant="brand" className="min-h-[120px] flex-1" overline="It cost">
-          <span className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em]">{eur(charged)}</span>
-        </InfoCard>
-        <InfoCard className="min-h-[120px] flex-1" overline="Back as credit">
-          <span className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em]">{eur(credit)}</span>
-        </InfoCard>
-      </div>
+      <StatCards
+        items={[
+          { label: "It cost", value: eur(charged), tone: "ground" },
+          { label: "Back as credit", value: eur(credit), tone: "tint" },
+        ]}
+      />
       {/* paid up front = cost + credit, so the two cards visibly add up */}
       <div className="flex flex-col rounded-[28px] bg-surface-card px-5 py-2 text-[15px] leading-[1.32]">
         <div className="flex items-baseline justify-between border-b border-border-subtle py-2.5">

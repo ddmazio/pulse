@@ -1,10 +1,13 @@
 "use client"
 
 import { calculatePrice, eur } from "@/lib/price"
-import { DataRow, InfoCard, RoundButton, ScreenTitle, SecondaryButton, TextButton } from "@/components/pulse"
+import Link from "next/link"
+import { ChevronRightIcon } from "lucide-react"
+import { DataRow, GroundArt, RoundButton, SecondaryButton, SportIcon, TextButton } from "@/components/pulse"
+import { StatCards } from "../stat-cards"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
-import { HeaderTitle, StatCard } from "./_parts"
+import { HeaderTitle } from "./_parts"
 import { BackButton } from "../trail"
 
 /** The past session shown in History (10.1): football, 48 of 90 min used, ball covered, from 18:00. */
@@ -26,19 +29,33 @@ export default function SessionDetails() {
         </>
       }
     >
-      <p className="text-[13px] leading-[1.32] font-semibold text-text-secondary">Today, 18:00 to 18:48</p>
-      <ScreenTitle size={32} muted="Parque da Cidade">
-        Football
-      </ScreenTitle>
-      <div className="flex gap-2">
-        <StatCard variant="brand" overline="Paid" value={eur(USED)} />
-        <StatCard overline="Kept as credit" value={eur(Math.round((PAID - USED) * 100) / 100)} />
+      <div data-sport="football" className="relative flex min-h-[186px] flex-col justify-between overflow-hidden rounded-[28px] bg-ground p-[18px]">
+        <GroundArt activity="football" />
+        <span className="relative flex size-11 items-center justify-center rounded-full bg-surface-card">
+          <SportIcon name="football" />
+        </span>
+        <span className="relative flex flex-col gap-1">
+          <h1 className="font-title text-[32px] leading-[1.04] font-bold">Football</h1>
+          <span className="max-w-[200px] text-[14px] leading-[1.32] font-medium">Parque da Cidade. Today, 18:00 to 18:48</span>
+        </span>
       </div>
-      <div className="flex flex-col rounded-[28px] bg-surface-card px-5 py-1.5">
+      <StatCards
+        items={[
+          { label: "Paid", value: eur(USED), tone: "white" },
+          { label: "Kept as credit", value: eur(Math.round((PAID - USED) * 100) / 100), tone: "tint" },
+        ]}
+      />
+      <div className="flex flex-col gap-1 rounded-[28px] bg-surface-card px-[18px] py-1.5">
         <DataRow label="Time covered" value="48 of 90 min" />
-        <DataRow label="Gear" value="Yes" />
+        <DataRow label="Gear" value="Ball" />
+        <Link href={href("06-2")} className="flex items-center gap-3 py-3 transition-opacity hover:opacity-80">
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="text-[15px] font-semibold">Cover</span>
+            <span className="text-[13px] font-medium text-text-secondary">Medical treatment, disability, gear</span>
+          </span>
+          <ChevronRightIcon className="size-5 text-text-secondary" aria-hidden />
+        </Link>
       </div>
-      <InfoCard variant="muted" title="Cover" titleSize={17} description="Medical treatment, disability, gear." href={href("06-2")} />
     </PhoneScreen>
   )
 }
