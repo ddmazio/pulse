@@ -120,11 +120,11 @@ export default function Consents() {
      
       footer={
         <CtaButton
-          href={ready ? href("06-1") : undefined}
+          href={ready ? href("03-1") : undefined}
           onClick={() => (ready ? setSession({ status: "quoted" }) : setTried(true))}
           className="text-center"
         >
-          Review quote
+          Continue
         </CtaButton>
       }
     >
@@ -139,7 +139,7 @@ export default function Consents() {
         />
       ))}
       <p aria-live="polite" className={cn("text-[14px] leading-[1.32] font-medium", tried && !ready ? "text-text-danger" : "text-text-secondary")}>
-        {tried && !ready ? `Tick the ${REQUIRED} required items to continue.` : `The first ${REQUIRED} are required. We ask for your location only when it's needed: to price the place and help you if you get hurt.`}
+        {tried && !ready ? `Tick the ${REQUIRED} required items to continue.` : `The first ${REQUIRED} are required. Next, a few quick questions so we can help you if you get hurt, then your quote.`}
       </p>
     </PhoneScreen>
   )

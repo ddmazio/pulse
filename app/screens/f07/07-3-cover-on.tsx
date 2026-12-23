@@ -4,7 +4,7 @@ import { PhoneIcon } from "lucide-react"
 import { CtaButton, DataRow, TextButton } from "@/components/pulse"
 import { SportScope } from "@/components/screen/sport-scope"
 import { duration, eur, gearFor } from "@/lib/price"
-import { activityLabel, hhmm, mmss, profileComplete, useRef5, useSessionView } from "@/lib/session-store"
+import { activityLabel, hhmm, mmss, useRef5, useSessionView } from "@/lib/session-store"
 import { href } from "../types"
 import { LinkRow } from "../f06/_parts"
 import { CoveredLayout, SessionTopBar, TimerRing } from "../f08/_parts"
@@ -14,12 +14,8 @@ import { CoveredLayout, SessionTopBar, TimerRing } from "../f08/_parts"
  * details come first, because this is when the person heads out.
  */
 export default function CoverOn() {
-  const { session, state } = useSessionView()
-  // The profile set-up is part of the experience: until it's done, it is the main way on.
-  const setupDone = profileComplete(state.onboarding)
+  const { session } = useSessionView()
   const policy = useRef5("PL")
-  // location was already answered on the quote, so the set-up starts at the next step
-  const setupStart = state.onboarding.location ? "03-2" : "03-1"
   const start = session.startTime
   const end = session.endTime
   const byMethod = Math.round((session.price - session.creditUsed) * 100) / 100
@@ -62,14 +58,7 @@ export default function CoverOn() {
         <TextButton href={href("06-2")} className="text-indigo-500">
           See what&apos;s covered
         </TextButton>
-        {setupDone ? (
-          <CtaButton href={href("08-1")}>View session</CtaButton>
-        ) : (
-          <>
-            <CtaButton href={href(setupStart)}>Set up your profile in 2 min</CtaButton>
-            <TextButton href={href("08-1")}>Not now, view my session</TextButton>
-          </>
-        )}
+        <CtaButton href={href("08-1")}>View session</CtaButton>
       </CoveredLayout>
     </SportScope>
   )

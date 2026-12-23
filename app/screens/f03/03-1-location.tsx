@@ -19,7 +19,7 @@ export default function Location() {
   return (
     <PhoneScreen
       title="Location"
-      left={<BackButton fallback={href("07-3")} />}
+      left={<BackButton fallback={href("02-4")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>

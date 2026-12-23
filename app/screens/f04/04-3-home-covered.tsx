@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { ChevronRightIcon, ShieldCheckIcon } from "lucide-react"
-import { BottomNav, SecondaryButton } from "@/components/pulse"
+import { BottomNav, SecondaryButton, TextButton } from "@/components/pulse"
 import { SportScope } from "@/components/screen/sport-scope"
 import { href } from "../types"
 import { CoveredLayout, useAutoEndRedirect, useSessionNumbers } from "../f08/_parts"
@@ -29,6 +29,7 @@ export default function HomeCovered() {
             View session
           </SecondaryButton>
         </div>
+        <TextButton href={href("08-3")}>End session</TextButton>
         <Link href={href("06-2")} className="flex items-center gap-3 py-2 transition-opacity hover:opacity-80">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-info">
             <ShieldCheckIcon className="size-5" strokeWidth={1.75} aria-hidden />

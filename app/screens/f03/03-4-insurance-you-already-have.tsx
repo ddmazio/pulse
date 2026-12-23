@@ -4,7 +4,7 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { CheckRow, CtaButton, InfoCard, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
-import { setOnboarding, useHomeId, useStore, withStoreSeed } from "@/lib/session-store"
+import { setOnboarding, useStore, withStoreSeed } from "@/lib/session-store"
 import { href } from "../types"
 import { BackButton } from "../trail"
 
@@ -17,7 +17,6 @@ const OPTIONS = ["Health insurance", "Personal accident or life", "Bank or card 
  */
 function InsuranceYouAlreadyHaveForm() {
   const router = useRouter()
-  const home = useHomeId()
   const { onboarding } = useStore()
   const [picked, setPicked] = React.useState<string[]>(onboarding.existingInsurance)
   const NONE = "None / not sure"
@@ -36,11 +35,11 @@ function InsuranceYouAlreadyHaveForm() {
             disabled={picked.length === 0}
             onClick={() => {
               setOnboarding({ existingInsurance: picked })
-              router.push(href(home))
+              router.push(href("06-1"))
             }}
             className="text-center"
           >
-            Save
+            See my quote
           </CtaButton>
         </>
       }
