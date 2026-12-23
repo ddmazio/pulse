@@ -2,8 +2,7 @@
 
 import * as React from "react"
 import { PhoneIcon } from "lucide-react"
-import { CtaButton, RoundButton, SportIcon } from "@/components/pulse"
-import { sportIconOf } from "@/components/pulse/ground-art"
+import { ActivityIcon, CtaButton, RoundButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName, priceRule } from "@/lib/price"
 import { placeCoords } from "@/lib/places"
@@ -14,6 +13,7 @@ import { ZONE } from "@/lib/price"
 import { BackButton } from "../trail"
 import { href } from "../types"
 import { CoverCards, LinkRow, LocationCard, NotCovered, PriceSum, visibleRows } from "./_parts"
+import { groundFor } from "@/lib/other-activities"
 
 /** 06.1 Quote · Figma 254:2803 — everything comes from the session store and lib/price. */
 export default function Quote() {
@@ -62,12 +62,12 @@ export default function Quote() {
       </div>
       <LinkRow
         href={href("05-1")}
-        icon={<SportIcon name={sportIconOf(session.activity)} size={20} />}
+        icon={<ActivityIcon activity={session.activity} otherName={session.otherName} size={20} />}
         title={placeKnown ? `${activityLabel(session)} at ${session.place}` : `${activityLabel(session)}, place not confirmed`}
         detail={`Today, ${hhmm(start)} to ${hhmm(end)}, ${duration(session.durationMin)}`}
       />
       <CoverCards
-        activity={session.activity}
+        activity={groundFor(session.activity, session.otherName)}
         treatment={eur0(COVER_LIMITS.treatment)}
         disability={eur0(COVER_LIMITS.disability)}
         gear={gearId ? { value: eur(gearCoveredValue(gearId)), name: gearName(session.activity)! } : null}

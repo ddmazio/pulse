@@ -7,6 +7,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { CoverCards, NotCovered } from "./_parts"
 import { BackButton } from "../trail"
+import { groundFor } from "@/lib/other-activities"
 
 /**
  * 06.2 What's covered and not · Figma 254:2844
@@ -29,7 +30,7 @@ export default function WhatsCovered() {
       <ScreenTitle size={32}>Covered this session</ScreenTitle>
       <CoverCards
         long
-        activity={session.activity}
+        activity={groundFor(session.activity, session.otherName)}
         treatment={eur0(COVER_LIMITS.treatment)}
         disability={eur0(COVER_LIMITS.disability)}
         gear={gearId ? { value: eur(gearCoveredValue(gearId)), name: gearName(session.activity)! } : null}

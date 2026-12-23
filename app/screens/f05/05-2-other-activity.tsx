@@ -12,6 +12,7 @@ import { BackButton } from "../trail"
 import { UnusualHereSheet, usePlace } from "./_place"
 import { KIND_PHRASE, byFit, fitAt, type Fit } from "@/lib/activity-places"
 import { cn } from "cn"
+import { OTHER_SPORTS } from "@/lib/other-activities"
 
 /**
  * Sports people do in Portugal that aren't one of the main tiles, A to Z, each with the risk
@@ -19,30 +20,7 @@ import { cn } from "cn"
  * where the person is (lib/activity-places): what fits first, then what's less usual (asked about),
  * then water activities far from water (12.11 Not available here).
  */
-const SPORTS: { name: string; risk?: RiskLevel; icon: string; notCovered?: boolean }[] = [
-  { name: "Adapted canoeing", risk: "medium", icon: "wheelchair" },
-  { name: "Basketball", risk: "medium", icon: "basket" },
-  { name: "Beach volleyball", risk: "low", icon: "volley" },
-  { name: "Bodyboarding", risk: "medium", icon: "bodyboard" },
-  { name: "Climbing", risk: "high", icon: "mountain" },
-  { name: "CrossFit", risk: "medium", icon: "kettlebell" },
-  { name: "Golf", risk: "low", icon: "golf" },
-  { name: "Gym and fitness", risk: "low", icon: "dumbbell" },
-  { name: "Handbike", risk: "medium", icon: "wheelchair" },
-  { name: "Kayaking", risk: "medium", icon: "kayak" },
-  { name: "Mountain biking", risk: "high", icon: "bike" },
-  { name: "Padel", risk: "medium", icon: "racket" },
-  { name: "Rugby", risk: "high", icon: "rugby" },
-  { name: "Skateboarding", risk: "high", icon: "skate" },
-  { name: "Skiing and snowboarding", risk: "high", icon: "snow" },
-  { name: "Stand up paddle", risk: "low", icon: "sup" },
-  { name: "Surfing", risk: "high", icon: "wave" },
-  { name: "Swimming", risk: "low", icon: "swim" },
-  { name: "Tennis", risk: "low", icon: "tennis" },
-  { name: "Trail running", risk: "medium", icon: "run" },
-  { name: "Yoga and pilates", risk: "low", icon: "yoga" },
-  { name: "Kitesurfing", icon: "wind", notCovered: true },
-]
+const SPORTS = OTHER_SPORTS
 
 /**
  * 05.2 Other activity · Figma 254:2657 — search, then pick from the list. A sport that isn't listed

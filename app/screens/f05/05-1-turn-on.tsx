@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { cn } from "cn"
-import { SportIcon, type SportName, ActivityTile, CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
+import { ActivityIcon, SportIcon, type SportName, ActivityTile, CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
 import { DurationCard, RiskCard, Toggle } from "../turn-on-parts"
 import { EstimateCard } from "../estimate-card"
 import { PhoneScreen } from "@/components/screen/phone-screen"
@@ -24,6 +24,7 @@ import { BackButton } from "../trail"
 import { UnusualHereSheet, usePlace } from "./_place"
 import { PlacesSheet } from "../f03/places-sheet"
 import { KIND_PHRASE, byFit, fitAt } from "@/lib/activity-places"
+import { groundFor } from "@/lib/other-activities"
 
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
 const RISK_NOTE: Record<ActivityId, string> = {
@@ -100,7 +101,7 @@ export default function TurnOn() {
           )}
         >
           <span className={cn("flex size-12 items-center justify-center rounded-full transition-colors", activity === "other" ? "bg-ground" : "bg-surface-card group-hover/act:bg-surface-subtle")}>
-            <SportIcon name="other" className="size-[22px]" />
+            <ActivityIcon activity="other" otherName={activity === "other" ? session.otherName : null} size={22} />
           </span>
           <span className="max-w-full truncate">{activity === "other" ? activityLabel(session) : "Other"}</span>
         </Link>
@@ -109,7 +110,7 @@ export default function TurnOn() {
         <p className="-mt-1 text-[13px] leading-[1.32] text-text-secondary">Dashed ones aren&apos;t usual at {place.name}.</p>
       )}
       <DurationCard
-        activity={activity}
+        activity={groundFor(activity, session.otherName)}
         place={session.place}
         onChangePlace={() => setChoosing(true)}
         minutes={minutes}

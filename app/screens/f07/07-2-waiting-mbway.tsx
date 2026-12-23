@@ -91,7 +91,7 @@ export default function WaitingMbWay() {
       <div className="flex flex-1 items-center justify-center py-4">
         <TimerRing
           size={240}
-          stroke={18}
+          stroke={8}
           progress={left / EXPIRES_IN}
           time={mmss(left)}
           caption={expired ? "expired" : "left to approve"}

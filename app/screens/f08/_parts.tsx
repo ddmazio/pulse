@@ -85,7 +85,7 @@ export function TimerRing({
           <circle
             cx={size / 2 + r * Math.cos(a)}
             cy={size / 2 + r * Math.sin(a)}
-            r={stroke >= 12 ? stroke * 0.7 : Math.max(6, stroke * 1.1)}
+            r={Math.max(7, stroke * 1.1)}
             strokeWidth={3}
             className={inv ? "fill-white stroke-surface-covered" : "fill-indigo-500 stroke-surface-page"}
           />

@@ -212,7 +212,7 @@
 [data-sport="hiking"] { --ground-fill: #f0cf9b; --ground-strong: #d39a3f; }
 [data-sport="walking"] { --ground-fill: #bde7d3; --ground-strong: #4db58a; }
 [data-sport="surfing"] { --ground-fill: #aeddf2; --ground-strong: #5bb5dc; }
-[data-sport="other"] { --ground-fill: #dce3fa; --ground-strong: #b9c7f5; }
+[data-sport="court"], [data-sport="other"] { --ground-fill: #f6c9dc; --ground-strong: #e07aa8; }
 
 /* PULSE is light-only; dark is a fallback built from the inverse (navy) surfaces. */
 .dark {

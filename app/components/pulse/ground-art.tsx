@@ -3,10 +3,21 @@
  * Drawn in Figma (Ground art, page NEW). Decorative only.
  */
 import type { ActivityId } from "@/lib/price"
-import { SPORT_NAMES, type SportName } from "./sport-icons"
+import { otherIcon } from "@/lib/other-activities"
+import { MaskIcon } from "./icon"
+import { SPORT_NAMES, SportIcon, type SportName } from "./sport-icons"
 import { cn } from "@/lib/utils"
 
 const ART: Record<string, React.ReactNode> = {
+  // The court: the ground for any activity without its own. A court seen from above, cut by the edge.
+  court: (
+    <>
+      <rect opacity="0.8" x="196" y="-30" width="170" height="312" rx="6" stroke="white" strokeWidth="2" />
+      <path opacity="0.8" d="M196 126H366" stroke="white" strokeWidth="2" />
+      <path opacity="0.8" d="M240 -30V282" stroke="white" strokeWidth="2" />
+      <path opacity="0.8" d="M240 60H366M240 192H366" stroke="white" strokeWidth="2" />
+    </>
+  ),
   football: (
     <>
       <path opacity="0.8" d="M290 0V252" strokeWidth="2" stroke="white" />
@@ -57,9 +68,9 @@ const ART: Record<string, React.ReactNode> = {
   ),
 }
 
-/** Maps an activity to the ground it is drawn on. Other activities use the neutral ground. */
+/** Maps an activity (or a ground key) to the ground it is drawn on; anything else is the court. */
 export function groundOf(activity: ActivityId | string | null | undefined) {
-  return activity && activity in ART && activity !== "neutral" ? activity : "other"
+  return activity && activity in ART && activity !== "neutral" ? activity : "court"
 }
 
 export function GroundArt({ activity, className }: { activity: ActivityId | string; className?: string }) {
@@ -72,7 +83,7 @@ export function GroundArt({ activity, className }: { activity: ActivityId | stri
       aria-hidden
       className={cn("pointer-events-none absolute inset-0 size-full", className)}
     >
-      {ART[key === "other" ? "neutral" : key]}
+      {ART[key]}
     </svg>
   )
 }
@@ -80,4 +91,17 @@ export function GroundArt({ activity, className }: { activity: ActivityId | stri
 /** The sport icon for an activity, or the generic one. */
 export function sportIconOf(activity: string | null | undefined): SportName {
   return (SPORT_NAMES as string[]).includes(activity ?? "") ? (activity as SportName) : "other"
+}
+
+/**
+ * The icon of an activity: the main sports have their own; an activity chosen under Other uses its
+ * icon from the list (racket for Padel); one typed by hand gets the generic one.
+ */
+export function ActivityIcon({ activity, otherName, size = 24, className }: { activity: string; otherName?: string | null; size?: number; className?: string }) {
+  if (activity === "other" || !(SPORT_NAMES as string[]).includes(activity)) {
+    const file = otherName ? otherIcon(otherName) : null
+    if (file) return <MaskIcon src={`/icons/f05/${file}.svg`} width={size} height={size} box={size} className={className} />
+    return <SportIcon name="other" size={size} className={className} />
+  }
+  return <SportIcon name={activity as SportName} size={size} className={className} />
 }

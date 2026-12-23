@@ -8,6 +8,7 @@ import { PlanSummary } from "../user-name"
 import { useSessionNumbers } from "./_parts"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { groundFor } from "@/lib/other-activities"
 
 /** 08.4 Lock screen · Figma 254:3105 — iOS lock screen with PULSE notifications and Live Activity. */
 export default function LockScreen() {
@@ -73,7 +74,7 @@ export default function LockScreen() {
             href={href("08-1")}
             className="relative flex flex-col gap-1 overflow-hidden rounded-[28px] bg-surface-covered p-[18px] transition-opacity hover:opacity-90"
           >
-            <GroundArt activity={n.session.activity} className="opacity-40" />
+            <GroundArt activity={groundFor(n.session.activity, n.session.otherName)} className="opacity-40" />
             <PulseLogo className="relative h-4 w-fit self-start text-text-inverse" />
             <p className="relative mt-1 text-[40px] leading-[1.04] font-semibold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</p>
             <p className="relative text-[14px] leading-[1.32] font-medium text-text-inverse-muted" suppressHydrationWarning>

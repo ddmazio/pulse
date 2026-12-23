@@ -12,6 +12,7 @@ import { href } from "../types"
 import { DurationCard, PriceBar } from "../turn-on-parts"
 import { BackButton } from "../trail"
 import { AccountMode } from "../account-mode"
+import { groundFor } from "@/lib/other-activities"
 
 const TILES: ActivityId[] = [...ACTIVITIES, "other"]
 const TILE_LABEL: Record<ActivityId, string> = {
@@ -75,7 +76,7 @@ export default function PriceSimulator() {
       </div>
 
       <DurationCard
-        activity={activity}
+        activity={groundFor(activity, session.otherName)}
         minutes={minutes}
         until={`Until ${hhmm(now + minutes * 60000)}`}
         onChange={(m) => setSession({ durationMin: m })}

@@ -3,11 +3,11 @@
 import Link from "next/link"
 import { BookOpenIcon, ChevronRightIcon, ClockIcon, HeadsetIcon, HeartIcon, PlayIcon, ShieldCheckIcon, TrophyIcon, WavesIcon, type LucideIcon } from "lucide-react"
 import { cn } from "cn"
-import { GroundArt, SportIcon } from "@/components/pulse"
-import { sportIconOf } from "@/components/pulse/ground-art"
+import { ActivityIcon, GroundArt } from "@/components/pulse"
 import { duration, eur } from "@/lib/price"
 import { activityLabel, sessionPrice, useClock, useStore } from "@/lib/session-store"
 import { href } from "../types"
+import { groundFor } from "@/lib/other-activities"
 
 /**
  * 04.2 top: the one thing to do next. The last plan on its sport's ground, ready to turn on again,
@@ -19,9 +19,9 @@ export function SuggestionCard() {
   const price = sessionPrice(session, now).total
   return (
     <div className="relative flex min-h-[252px] flex-col justify-between overflow-hidden rounded-[28px] bg-ground p-[18px]">
-      <GroundArt activity={session.activity} />
+      <GroundArt activity={groundFor(session.activity, session.otherName)} />
       <span className="relative flex size-11 items-center justify-center rounded-full bg-surface-card">
-        <SportIcon name={sportIconOf(session.activity)} />
+        <ActivityIcon activity={session.activity} otherName={session.otherName} />
       </span>
       <div className="relative flex flex-col gap-4">
         <span className="max-w-[240px] text-[22px] leading-[1.15] font-semibold tracking-[-0.015em] text-balance">
