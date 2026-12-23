@@ -27,12 +27,13 @@ const SPORTS = OTHER_SPORTS
  * can be added by name. Its risk is never the person's call (picking "Low" to pay less is moral
  * hazard): it's priced as medium and reviewed by us. A close match on the list ("skate" →
  * Skateboarding) is offered first, as "Did you mean…?".
- * Opened from 01.2 (?from=01-2) it returns to the simulator; from 05.1 it goes on to the quote.
+ * It always goes back to where it was opened (01.2 Price simulator or 05.1 Turn on) with the activity
+ * picked, so the person sees the price before going on.
  */
 export default function OtherActivity() {
   const router = useRouter()
   const from = useFrom()
-  const done = href(from ?? "05-4")
+  const done = href(from ?? "05-1")
   const { session } = useStore()
   const now = useClock()
   const [q, setQ] = React.useState("")
@@ -63,7 +64,7 @@ export default function OtherActivity() {
 
   const choose = (s: (typeof SPORTS)[number]) => {
     setSession({ activity: "other", otherName: s.name, otherRisk: s.risk!, gear: false })
-    router.push(done)
+    router.replace(done)
   }
   const pick = (s: (typeof SPORTS)[number]) => {
     if (s.notCovered) return router.push(href("12-3"))
@@ -84,10 +85,10 @@ export default function OtherActivity() {
             price={price ? eur(price.total) : undefined}
             onClick={() => {
               setSession({ activity: "other", otherName: custom.name, otherRisk: risk, gear: false })
-              router.push(done)
+              router.replace(done)
             }}
           >
-            {from ? "Use this activity" : "See quote"}
+            Use this activity
           </CtaButton>
         ) : undefined
       }
