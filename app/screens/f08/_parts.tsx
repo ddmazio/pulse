@@ -80,8 +80,15 @@ export function TimerRing({
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
           className={inv ? "stroke-white" : "stroke-progress-fill"}
         />
-        {progress > 0.01 && progress < 0.999 && (
-          <circle cx={size / 2 + r * Math.cos(a)} cy={size / 2 + r * Math.sin(a)} r={stroke * 0.9} className={inv ? "fill-white" : "fill-indigo-500"} />
+        {/* where the time left ends: a dot with a ring in the screen's colour, so it shows even over the arc */}
+        {progress > 0 && (
+          <circle
+            cx={size / 2 + r * Math.cos(a)}
+            cy={size / 2 + r * Math.sin(a)}
+            r={stroke >= 12 ? stroke * 0.7 : Math.max(6, stroke * 1.1)}
+            strokeWidth={3}
+            className={inv ? "fill-white stroke-surface-covered" : "fill-indigo-500 stroke-surface-page"}
+          />
         )}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
