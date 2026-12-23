@@ -193,7 +193,8 @@ export function useSessionNumbers() {
   return {
     ...v,
     time: mmss(v.leftSec),
-    end: v.session.endTime ? hhmm(v.session.endTime) : "—",
+    // before it starts (a screen opened on its own), the end it would have if it started now
+    end: hhmm(v.session.endTime ?? v.now + v.session.durationMin * 60000),
     spent,
     spentLabel: eur(spent),
     endNow,
