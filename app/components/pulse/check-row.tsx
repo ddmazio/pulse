@@ -37,6 +37,7 @@ function CheckRow({
       }}
       className={cn(
         "flex w-full items-center gap-3 rounded-[20px] bg-surface-card px-4 py-3.5 text-left outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40",
+        type === "radio" && checked && "bg-ground hover:bg-ground",
         className
       )}
     >

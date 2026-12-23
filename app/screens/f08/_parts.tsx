@@ -104,9 +104,12 @@ export function CoveredLayout({
   children,
   nav,
   ringSize = 260,
+  below,
 }: {
   top?: React.ReactNode
   ring?: React.ReactNode
+  /** on the blue, under the ring */
+  below?: React.ReactNode
   children: React.ReactNode
   nav?: React.ReactNode
   ringSize?: number
@@ -115,10 +118,11 @@ export function CoveredLayout({
   return (
     <div className="relative mx-auto flex min-h-svh w-full max-w-[1920px] flex-col bg-surface-covered">
       <div className={COLUMN}>{top ?? <SessionTopBar />}</div>
-      <div className="flex flex-1 items-center justify-center py-8">
+      <div className="flex flex-1 flex-col items-center justify-center gap-6 py-8">
         {ring ?? (
-          <TimerRing size={ringSize} stroke={8} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={n.time.length > 5 ? 52 : 60} />
+          <TimerRing size={ringSize} stroke={8} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={ringSize >= 240 ? (n.time.length > 5 ? 52 : 60) : n.time.length > 5 ? 38 : 44} />
         )}
+        {below && <div className={cn(COLUMN, "text-center text-text-inverse")}>{below}</div>}
       </div>
       <div className={cn("rounded-t-[32px] bg-surface-page pt-7", nav ? "pb-36" : "pb-[30px]")}>
         <div className={cn(COLUMN, "flex flex-col gap-3")}>{children}</div>

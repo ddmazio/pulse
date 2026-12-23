@@ -29,7 +29,9 @@ function PayForm() {
   )
   const [phone, setPhone] = React.useState(user.phone)
   const [touched, setTouched] = React.useState(false)
-  const phoneErr = method === "MB WAY" ? phoneError(phone) : undefined
+  // Credit covers the whole session: nothing to pay, no method to choose, no MB WAY approval.
+  const creditOnly = pay.toPay <= 0
+  const phoneErr = method === "MB WAY" && !creditOnly ? phoneError(phone) : undefined
   const ready = !phoneErr
 
   return (
@@ -42,8 +44,13 @@ function PayForm() {
         <>
           <Seal />
           <CtaButton
-            price={eur(pay.toPay)}
+            price={creditOnly ? undefined : eur(pay.toPay)}
             onClick={() => {
+              if (creditOnly) {
+                startSession("Credit")
+                router.push(href("07-3"))
+                return
+              }
               if (!ready) {
                 setTouched(true)
                 return
@@ -58,21 +65,23 @@ function PayForm() {
               }
             }}
           >
-            Pay
+            {creditOnly ? "Turn on" : "Pay"}
           </CtaButton>
           <p className="text-center text-[13px] leading-[1.32] font-medium text-text-secondary">
-            {method === "MB WAY" ? "You'll approve it in the MB WAY app." : "Cover starts as soon as it's paid."}
+            {creditOnly ? "Nothing to approve. Cover starts now." : method === "MB WAY" ? "You'll approve it in the MB WAY app." : "Cover starts as soon as it's paid."}
           </p>
         </>
       }
     >
-      <ScreenTitle>How do you want to pay?</ScreenTitle>
+      <ScreenTitle>{creditOnly ? "Your credit covers it all" : "How do you want to pay?"}</ScreenTitle>
+      {!creditOnly && (
       <div role="radiogroup" aria-label="Payment method" className="flex flex-col gap-2.5">
         {METHODS.map((m) => (
           <CheckRow key={m} type="radio" label={m} checked={method === m} onCheckedChange={() => setMethod(m)} />
         ))}
       </div>
-      {method === "MB WAY" && (
+      )}
+      {method === "MB WAY" && !creditOnly && (
         <TextField
           label="MB WAY mobile"
           type="tel"
@@ -89,7 +98,7 @@ function PayForm() {
         <DataRow label="Session" value={`${activityLabel(session)}, ${duration(session.durationMin)}`} />
         <DataRow label="Session total" value={eur(q.total)} />
         {pay.applied > 0 && <DataRow label="Your credit" value={`− ${eur(pay.applied)}`} />}
-        {pay.applied > 0 && <DataRow label="To pay now" value={eur(pay.toPay)} />}
+        {pay.applied > 0 && <DataRow label="To pay now" value={eur(pay.toPay)} className="border-b-0 text-[17px] [&>span:last-child]:text-[20px]" />}
       </div>
     </PhoneScreen>
   )

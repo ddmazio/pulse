@@ -96,6 +96,7 @@ export default function WaitingMbWay() {
           time={mmss(left)}
           caption={expired ? "expired" : "left to approve"}
           timeSize={56}
+          tone="default"
         />
       </div>
     </PhoneScreen>
