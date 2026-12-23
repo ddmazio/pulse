@@ -67,7 +67,7 @@ export function TimerRing({
   const a = 2 * Math.PI * progress - Math.PI / 2
   return (
     <div className="relative mx-auto shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden className="overflow-visible">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={Math.max(2, stroke / 4)} className={inv ? "stroke-white/30" : "stroke-progress-track"} />
         <circle
           cx={size / 2}
@@ -80,14 +80,13 @@ export function TimerRing({
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
           className={inv ? "stroke-white" : "stroke-progress-fill"}
         />
-        {/* where the time left ends: a dot with a ring in the screen's colour, so it shows even over the arc */}
+        {/* where the time left ends: a round knob a little wider than the arc, never cut by the edge */}
         {progress > 0 && (
           <circle
             cx={size / 2 + r * Math.cos(a)}
             cy={size / 2 + r * Math.sin(a)}
-            r={Math.max(7, stroke * 1.1)}
-            strokeWidth={3}
-            className={inv ? "fill-white stroke-surface-covered" : "fill-indigo-500 stroke-surface-page"}
+            r={stroke + 2}
+            className={inv ? "fill-white" : "fill-indigo-500"}
           />
         )}
       </svg>
