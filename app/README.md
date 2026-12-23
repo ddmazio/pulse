@@ -1,6 +1,6 @@
 # PULSE prototype
 
-The clickable prototype of PULSE. Next.js and shadcn/ui. Live at [cmu-microseguros.vercel.app](https://cmu-microseguros.vercel.app/s/01-1).
+The clickable prototype of PULSE. Next.js and shadcn/ui. Live at [pulse-nu-mocha.vercel.app](https://pulse-nu-mocha.vercel.app/s/01-1).
 
 For the project overview, see the [root README](../README.md).
 

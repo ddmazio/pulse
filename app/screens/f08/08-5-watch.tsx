@@ -186,7 +186,7 @@ export default function Watch() {
         return (
           <>
             {sos("18:18")}
-            {big(`${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}:57`.replace(/^0:/, ""), `Until ${at(minutes + extra)}`, 64)}
+            {big(`${Math.floor((left - 1) / 60)}:${String((left - 1) % 60).padStart(2, "0")}:57`.replace(/^0:/, ""), `Until ${at(minutes + extra)}`, 64)}
             {actions(
               ...(extra === 0 && minutes < MAX_MINUTES ? [btn("Extend", () => setStep("extend"))] : []),
               btn("End", () => {
