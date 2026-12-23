@@ -112,7 +112,7 @@ export default function Watch() {
         {t}
       </button>
     )
-    const actions = (...b: React.ReactNode[]) => <div className="absolute inset-x-4 bottom-[22px] flex gap-2">{b}</div>
+    const actions = (...b: React.ReactNode[]) => <div className="absolute inset-x-4 bottom-[22px] flex gap-2">{React.Children.toArray(b)}</div>
     const sos = (clock: string) => (
       <div className="absolute inset-x-7 top-[16px] flex items-center justify-between text-[13px] font-semibold">
         <button type="button" onClick={() => setStep("help")} className="rounded-full bg-surface-card px-3.5 py-1 text-text-danger">

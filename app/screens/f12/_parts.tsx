@@ -9,15 +9,21 @@ import { BackButton } from "../trail"
 export type ExceptionTone = "danger" | "warning"
 
 const markTone: Record<ExceptionTone, string> = {
-  danger: "bg-surface-danger-subtle text-text-danger",
-  warning: "bg-surface-warning text-text-primary",
+  danger: "bg-surface-info",
+  warning: "bg-surface-pending",
 }
 
-/** 96px round state mark with a 40px Figma icon (ícone de estado). */
+/**
+ * State art: a neutral card with a ring and the state's icon in a white circle. Light blue for
+ * something that stopped, amber when the person has to act. Never the sport's colours.
+ */
 export function StateMark({ icon, tone }: { icon: string; tone: ExceptionTone }) {
   return (
-    <div className={cn("flex size-24 shrink-0 items-center justify-center rounded-full", markTone[tone])}>
-      <MaskIcon src={`/icons/f12/${icon}.svg`} width={40} height={40} />
+    <div className={cn("relative flex h-[168px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[28px]", markTone[tone])} aria-hidden>
+      <span className="absolute size-[132px] rounded-full border-2 border-white/80" />
+      <span className="relative flex size-16 items-center justify-center rounded-full bg-surface-card text-text-primary">
+        <MaskIcon src={`/icons/f12/${icon}.svg`} width={30} height={30} />
+      </span>
     </div>
   )
 }

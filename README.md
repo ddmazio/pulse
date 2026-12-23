@@ -1,14 +1,17 @@
-# PULSE
+# PULSE, redesigned
 
-Accident insurance you switch on for one workout, priced by the half hour, that switches itself off.
+Accident insurance you switch on for one workout, sold in 30-minute slots, that switches itself off.
 
-**[Open the live prototype](https://cmu-microseguros.vercel.app/s/01-1)** | [Design system](https://cmu-microseguros.vercel.app/design-system) | [Research site (personas and journeys)](https://martacasal.github.io/cmu-microseguros/)
+This is **Ellen Damazio's version** of PULSE, a group project by Ellen Damazio, Marta Casal and Nelson Delicado for the Advanced Program in AI for User Experience Design, CMU Portugal Academy (October to December 2026, 9 weeks). It starts from the group's prototype, with its full history, and changes the visual design and the price rule. The group's original stays at [martacasal/cmu-microseguros](https://github.com/martacasal/cmu-microseguros) and [cmu-microseguros.vercel.app](https://cmu-microseguros.vercel.app/s/01-1).
 
-![Three PULSE screens: Turn on, Quote and Active session](docs/images/pulse-screens.png)
+## What changed in this version
 
-*Handoff screens for the Turn on flow.*
-
-Group project for the Advanced Program in AI for User Experience Design, CMU Portugal Academy. October to December 2026, 9 weeks.
+- **Look:** colours, layout and components from the redesign in Figma ([Wireframes, page NEW](https://www.figma.com/design/warsHXGqZvbd8FkGduFS7l/Wireframes?node-id=36-536)). The type stays the group's: Geist for text, GCMOX for titles.
+- **Sport grounds:** each sport has the colour and lines of the place it's played on (grass, track, trail, sea). Timers, the watch and error states stay neutral.
+- **Covered means blue:** while cover is on, the whole screen turns blue, with the time left in a white ring.
+- **Price rule:** no 1 hour minimum and no €2.50 floor. Cover is sold in 30-minute slots up to 4 hours and paid up front. The first 30 minutes are always charged; unused minutes after that come back as credit, with no expiry date. Credit from a session with a claim is on hold until the decision.
+- **New screens:** Credit (04.4), paying with credit alone (07.1 skips the method and MB WAY), and the full watch flow (08.5).
+- **Same flow:** sign-up, consents and the account still come before paying, as in the group's product.
 
 ## What's in this repo
 

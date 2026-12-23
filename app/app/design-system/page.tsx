@@ -124,7 +124,7 @@ export default function Page() {
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-12 px-4 py-10 sm:px-8">
       <header className="flex flex-col gap-2">
-        <span className="type-overline text-text-secondary">PULSE · Ink &amp; Coral</span>
+        <span className="type-overline text-text-secondary">PULSE design system</span>
         <h1 className="type-display-l">
           Cover on,
           <br />
