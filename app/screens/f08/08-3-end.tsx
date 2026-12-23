@@ -27,8 +27,8 @@ export default function End() {
           {n.rule.fixed
             ? `${n.paidLabel} covers 30 minutes, the shortest slot, so ending early doesn't lower it.`
             : n.endNow <= n.minimum
-              ? `The first 30 minutes are always charged, so you pay ${n.endNowLabel} and ${eur(back)} comes back as credit.`
-              : `You pay ${n.endNowLabel} for the minutes used, and ${eur(back)} comes back as credit.`}
+              ? "The first 30 minutes are always charged. The rest comes back as credit, with no expiry date."
+              : "You pay the minutes you used. The rest comes back as credit, with no expiry date."}
         </p>
         <StatCards items={[{ label: "You pay", value: n.endNowLabel, tone: "ground" }, { label: "Back as credit", value: eur(back), tone: "tint" }]} />
         <CtaButton href={href("08-1")} className="mt-2">
