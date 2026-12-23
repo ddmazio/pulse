@@ -92,16 +92,16 @@ const swatches = [
 ] as const
 
 const typeScale = [
-  ["Display XL · 60", "type-display-xl"],
-  ["Display L · 40", "type-display-l"],
-  ["Heading L · 28", "type-heading-l"],
-  ["Heading M · 22", "type-heading-m"],
-  ["Title · 18", "type-title"],
-  ["Body L · 16", "type-body-l"],
-  ["Body M · 15", "type-body-m"],
-  ["Body S · 14", "type-body-s"],
-  ["Label · 13", "type-label"],
-  ["Caption · 12", "type-caption"],
+  ["Display XL, 60", "type-display-xl"],
+  ["Display L, 40", "type-display-l"],
+  ["Heading L, 28", "type-heading-l"],
+  ["Heading M, 22", "type-heading-m"],
+  ["Title, 18", "type-title"],
+  ["Body L, 16", "type-body-l"],
+  ["Body M, 15", "type-body-m"],
+  ["Body S, 14", "type-body-s"],
+  ["Label, 13", "type-label"],
+  ["Caption, 12", "type-caption"],
   ["Overline · 11", "type-overline"],
 ] as const
 

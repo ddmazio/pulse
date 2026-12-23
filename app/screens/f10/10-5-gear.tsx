@@ -23,8 +23,8 @@ export default function Gear() {
         price. Bikes and boards aren&apos;t covered yet.
       </p>
       <div className="flex gap-2">
-        <StatCard className="h-[150px]" overline="Bike" value="€850" caption="not covered yet · invoice ✓" />
-        <StatCard className="h-[150px]" overline="Surfboard" value="€420" caption="not covered yet · no invoice" />
+        <StatCard overline="Bike" value="€850" caption="Not covered yet, invoice saved" />
+        <StatCard overline="Surfboard" value="€420" caption="Not covered yet, no invoice" />
       </div>
     </PhoneScreen>
   )

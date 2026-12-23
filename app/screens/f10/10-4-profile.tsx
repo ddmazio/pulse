@@ -21,7 +21,7 @@ export default function Profile() {
       <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">Member since 2026, Porto</p>
       <div className="flex gap-2">
         <StatCard variant="brand" value="28h00" caption="covered this year" />
-        <StatCard value="23" caption="sessions yet" />
+        <StatCard value="23" caption="sessions so far" />
       </div>
       <List>
         <ListItem icon="user20" title="Personal details" sub="Name, birth date, contact" />

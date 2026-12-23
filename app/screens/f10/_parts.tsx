@@ -83,14 +83,14 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "flex h-[120px] min-w-0 flex-1 flex-col gap-1.5 overflow-hidden rounded-[28px] p-[18px]",
+        "flex min-w-0 flex-1 flex-col justify-center gap-1 overflow-hidden rounded-[24px] px-[18px] py-4",
         brand ? "bg-surface-info text-text-primary" : "bg-surface-card text-text-primary",
         className
       )}
     >
       {overline && <p className={cn("text-[13px] leading-[1.32] font-semibold", sub)}>{overline}</p>}
-      <p className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em]">{value}</p>
-      {caption && <p className={cn("text-[14px] leading-[1.32] font-medium", sub)}>{caption}</p>}
+      <p className="font-title text-[32px] leading-none font-bold tracking-[-0.03em] tabular-nums">{value}</p>
+      {caption && <p className={cn("text-[13px] leading-[1.32] font-medium", sub)}>{caption}</p>}
     </div>
   )
 }
