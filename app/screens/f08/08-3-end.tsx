@@ -21,9 +21,9 @@ export default function End() {
         <SmallTitle>End now?</SmallTitle>
         <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
           Cover ends now. {n.rule.fixed
-            ? `${n.paidLabel} is the minimum for a session, so ending early doesn't lower it.`
+            ? `${n.paidLabel} covers 30 minutes, the shortest slot, so ending early doesn't lower it.`
             : n.endNow <= n.minimum
-              ? `You've used less than the minimum, so you pay ${n.endNowLabel} and ${eur(Math.max(0, n.session.price - n.endNow))} comes back as credit.`
+              ? `The first 30 minutes are always charged, so you pay ${n.endNowLabel} and ${eur(Math.max(0, n.session.price - n.endNow))} comes back as credit.`
               : `You pay ${n.endNowLabel} for the minutes used, and ${eur(Math.max(0, n.session.price - n.endNow))} comes back as credit.`}
         </p>
         <CtaButton

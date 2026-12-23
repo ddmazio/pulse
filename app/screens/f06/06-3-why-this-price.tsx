@@ -1,6 +1,7 @@
 "use client"
 
-import { InfoCard, RoundButton, ScreenTitle } from "@/components/pulse"
+import { UserIcon } from "lucide-react"
+import { RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { duration, priceRule, RISK_LABEL } from "@/lib/price"
 import { activityLabel, sessionMinimum, sessionPrice, useClock, useStore } from "@/lib/session-store"
@@ -26,9 +27,17 @@ export default function WhyThisPrice() {
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         {activityLabel(session)}, {duration(session.durationMin)}, {RISK_LABEL[q.risk].toLowerCase()}
       </p>
-      <PriceSum title="How it adds up" total={q.total} rows={visibleRows(q.breakdown)} />
+      <PriceSum bar title="How it adds up" total={q.total} rows={visibleRows(q.breakdown)} />
       <p className="text-[15px] leading-[1.32] text-text-secondary">{priceRule(q.total, sessionMinimum(session, now)).sentence}</p>
-      <InfoCard variant="brand" title="What doesn't count" description="Your age and fitness don't change the price." />
+      <div className="flex items-start gap-3 rounded-[28px] bg-surface-info p-[18px]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-card">
+          <UserIcon className="size-5" strokeWidth={1.75} aria-hidden />
+        </span>
+        <span className="flex flex-col gap-1">
+          <span className="text-[15px] font-semibold">What doesn&apos;t count</span>
+          <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">Your age and fitness don&apos;t change the price.</span>
+        </span>
+      </div>
       <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
         Explanation generated automatically from the insurer&apos;s rules.
       </p>

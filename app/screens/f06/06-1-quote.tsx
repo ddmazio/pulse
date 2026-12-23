@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CtaButton, InfoCard, RoundButton } from "@/components/pulse"
+import { PhoneIcon } from "lucide-react"
+import { CtaButton, RoundButton, SportIcon } from "@/components/pulse"
+import { sportIconOf } from "@/components/pulse/ground-art"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName, priceRule } from "@/lib/price"
 import { placeCoords } from "@/lib/places"
@@ -11,7 +13,7 @@ import { useZone } from "@/lib/use-zone"
 import { ZONE } from "@/lib/price"
 import { BackButton } from "../trail"
 import { href } from "../types"
-import { CoverList, LocationCard, PriceSum, visibleRows } from "./_parts"
+import { CoverCards, LinkRow, LocationCard, NotCovered, PriceSum, visibleRows } from "./_parts"
 
 /** 06.1 Quote · Figma 254:2803 — everything comes from the session store and lib/price. */
 export default function Quote() {
@@ -51,37 +53,44 @@ export default function Quote() {
         </>
       }
     >
-      <div className="flex flex-col gap-1">
-        <p className="text-[16px] leading-[1.32] font-semibold" suppressHydrationWarning>
-          {placeKnown ? `${activityLabel(session)} at ${session.place}` : `${activityLabel(session)}, place not confirmed`}
-        </p>
-        <p className="text-[14px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
-          Today, {hhmm(start)} to {hhmm(end)}, {duration(session.durationMin)}
-        </p>
-      </div>
-      <div className="flex flex-col gap-1.5 py-1">
-        <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{eur(pay.toPay)}</p>
+      <div className="flex flex-col gap-2 pb-1">
+        <p className="font-title text-[64px] leading-[1] font-bold tracking-[-0.03em] tabular-nums">{eur(pay.toPay)}</p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-secondary">
           {pay.applied > 0 ? `${eur(q.total)} minus ${eur(pay.applied)} credit. ` : ""}
           {rule.sentence}
         </p>
       </div>
-      <CoverList
+      <LinkRow
+        href={href("05-1")}
+        icon={<SportIcon name={sportIconOf(session.activity)} size={20} />}
+        title={placeKnown ? `${activityLabel(session)} at ${session.place}` : `${activityLabel(session)}, place not confirmed`}
+        detail={`Today, ${hhmm(start)} to ${hhmm(end)}, ${duration(session.durationMin)}`}
+      />
+      <CoverCards
+        activity={session.activity}
+        treatment={eur0(COVER_LIMITS.treatment)}
+        disability={eur0(COVER_LIMITS.disability)}
+        gear={gearId ? { value: eur(gearCoveredValue(gearId)), name: gearName(session.activity)! } : null}
+      />
+      <NotCovered
         href={href("06-2")}
-        covered={[
-          { label: "Medical treatment", detail: `up to ${eur0(COVER_LIMITS.treatment)}` },
-          { label: "Disability", detail: `up to ${eur0(COVER_LIMITS.disability)}` },
-          ...(gearId ? [{ label: `${gearName(session.activity)![0].toUpperCase()}${gearName(session.activity)!.slice(1)}`, detail: `up to ${eur(gearCoveredValue(gearId))}` }] : []),
-        ]}
-        notCovered={[
-          { label: "Outside your slot", detail: `before ${hhmm(start)}, after ${hhmm(end)}` },
-          { label: "Federation athletes", detail: `not covered for ${activityLabel(session).toLowerCase()}` },
-          ...(gearId ? [{ label: "Clothing and shoes", detail: "never covered" }] : []),
+        items={[
+          { label: "Outside your slot", detail: `Before ${hhmm(start)}, after ${hhmm(end)}` },
+          { label: "Federation athletes", detail: `Not covered for ${activityLabel(session).toLowerCase()}` },
+          ...(gearId ? [{ label: "Clothing and shoes", detail: "Never covered" }] : []),
         ]}
       />
-      <InfoCard variant="info" overline="If you get hurt" title="Call 112 if it's serious, then tap SOS" titleSize={18}>
-        A person from our team helps you with the next steps, day and night. You don&apos;t need to know your policy number.
-      </InfoCard>
+      <div className="flex items-start gap-3 rounded-[28px] bg-surface-info p-[18px]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-card">
+          <PhoneIcon className="size-5" strokeWidth={1.75} aria-hidden />
+        </span>
+        <span className="flex flex-col gap-1">
+          <span className="text-[15px] font-semibold">If you get hurt</span>
+          <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">
+            Call 112 if it&apos;s serious, then tap SOS. A person from our team helps you, day and night. You don&apos;t need your policy number.
+          </span>
+        </span>
+      </div>
       <LocationCard
         lat={coords.lat}
         lng={coords.lng}

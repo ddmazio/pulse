@@ -12,14 +12,14 @@ const ITEMS = [
   { icon: "building", q: "Who backs this insurance?", a: "Allianz issues the policy, supervised by ASF. PULSE sells it and helps you use it." },
   {
     icon: "clock",
-    q: "How does per-minute cover work?",
-    a: "You pick a duration in 30-minute slots, up to 4h00, and pay for it up front: that's the most you pay. You're billed by the minute, with a minimum of 1h00 of cover (never under €2.50). Unused minutes come back as credit.",
+    q: "How do 30-minute slots work?",
+    a: "You pick a duration in 30-minute slots, up to 4h00, and pay for it up front: that's the most you pay. If you end early you pay the minutes you used, and the first 30 are always charged. Unused minutes after the first 30 come back as credit.",
   },
   { icon: "aid", q: "What do I do if I get hurt?", a: "Call 112 if it's serious. Then tap SOS or Get help: a person from our team helps with the claim." },
   {
     icon: "undo",
     q: "Can I cancel? What about unused minutes?",
-    a: "You can end a session at any time. Minutes you paid for but didn't use come back as credit, with no expiry date. The minimum always applies.",
+    a: "You can end a session at any time. Minutes you paid for but didn't use come back as credit, with no expiry date. The first 30 minutes are always charged. If you open a claim, the credit from that session is on hold until we decide.",
   },
 ]
 

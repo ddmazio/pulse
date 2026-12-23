@@ -70,8 +70,8 @@ export default function EndedEarly() {
       <p className="text-[14px] leading-[1.32] font-medium text-text-secondary">
         {atMinimum
           ? credit > 0
-            ? `You used less than the minimum, so ${eur(charged)} applies. `
-            : `${eur(charged)} is the minimum for a session, so nothing comes back this time. `
+            ? "The first 30 minutes are always charged. "
+            : `${eur(charged)} covers 30 minutes, the shortest slot, so nothing comes back this time. `
           : ""}
         Credit has no expiry date and is used first next time. Your invoice is in History.
       </p>

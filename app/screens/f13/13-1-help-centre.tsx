@@ -6,7 +6,7 @@ import { BackButton } from "../trail"
 
 
 const FAQ = [
-  "How does per-minute cover work?",
+  "How do 30-minute slots work?",
   "How do I get my invoice?",
   "Does my health insurance already cover me?",
   "Can I cancel a session?",
