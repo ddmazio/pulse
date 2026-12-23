@@ -78,6 +78,9 @@ export default function ClaimTracking() {
         <TimelineStep state={sent ? "now" : "next"} label="Decision" meta="within 5 working days" />
         <TimelineStep state="next" label="Payment" meta="within 10 days" />
       </div>
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
+        Your €0.96 credit from this session is on hold until we decide. Then it&apos;s yours again, whatever the decision.
+      </p>
     </PhoneScreen>
   )
 }

@@ -33,7 +33,7 @@ export default function ClaimSummary() {
         <DataRow label="Doctor" value="Not yet" />
       </div>
       <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
-        You can send photos and documents later. Nothing is sent without your OK.
+        You can send photos and documents later. Nothing is sent without your OK. Credit from this session is on hold until we decide.
       </p>
     </PhoneScreen>
   )

@@ -1,11 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { CtaButton, PulseLogo, RoundButton, SecondaryButton, TextButton, ScreenTitle } from "@/components/pulse"
+import { CtaButton, RoundButton, SecondaryButton, TextButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { useHomeId } from "@/lib/session-store"
 import { href } from "../types"
-import { TimerRing, useSessionNumbers } from "../f08/_parts"
+import { SessionTopBar, TimerRing, useSessionNumbers } from "../f08/_parts"
 
 
 /** Fictional PULSE 24h assistance line (format +351 2XX XXX XXX). */
@@ -25,19 +25,22 @@ export default function GetHelp() {
   const [step, setStep] = React.useState<"menu" | "112" | "24h">("menu")
 
   return (
-    <PhoneScreen header={false} logo={false} contentClassName="pt-0">
-      {/* screen behind the sheet: the session, if one is on (same top row as 08.1) */}
-      <div className="mt-[30px] grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 md:mt-8">
-        <span className="inline-flex justify-self-start items-center gap-2 whitespace-nowrap rounded-[20px] bg-surface-card px-3.5 py-[9px] text-[14px] leading-[1.32] font-semibold">
-          <span className="size-2.5 rounded-full bg-status-covered" />
-          {n.active ? "Covered" : "Not covered"}
-        </span>
-        <PulseLogo className="h-3.5 text-indigo-500" />
-        <RoundButton variant="sos" aria-label="SOS" onClick={() => setStep("menu")} className="justify-self-end">
-          SOS
-        </RoundButton>
-      </div>
-      {n.active && <TimerRing size={200} stroke={16} progress={n.progress} time={n.time} caption="left" timeSize={44} />}
+    <PhoneScreen tone={n.active ? "brand" : "default"} header={false} logo={false} contentClassName="pt-0">
+      {/* screen behind the sheet: the session, if one is on (same as 08.1) */}
+      {n.active ? (
+        <>
+          <SessionTopBar />
+          <div className="pt-8">
+            <TimerRing size={200} stroke={8} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={40} />
+          </div>
+        </>
+      ) : (
+        <div className="mt-[30px] flex h-14 shrink-0 items-center justify-end md:mt-8">
+          <RoundButton variant="sos" aria-label="SOS" onClick={() => setStep("menu")}>
+            SOS
+          </RoundButton>
+        </div>
+      )}
 
       <div aria-hidden className="absolute inset-0 z-10 bg-surface-inverse/50" />
 
