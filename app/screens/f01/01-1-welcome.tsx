@@ -1,22 +1,21 @@
 import {
   CtaButton,
-  ScreenTitle,
   LinkOrButton,
   PulseLogo,
-  PulseWaves,
+  WelcomeTrack,
   TextButton,
 } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 
-/** 01.1 Welcome · Figma 254:2145 — wireframe black → navy inverse surface, white bars → indigo. */
+/** 01.1 Welcome · Figma 171:1891. Blue screen, the PULSE logo, the promise in a light title, and a runner going round a track. */
 export default function Welcome() {
   return (
     <PhoneScreen
       tone="accent"
       header={false}
       logo={false}
-      contentClassName="pt-32 sm:pt-20"
+      contentClassName="pt-8"
       footer={
         <>
           <CtaButton variant="inverse" href={href("01-2")}>
@@ -38,16 +37,13 @@ export default function Welcome() {
       }
     >
       <div className="flex flex-col items-start gap-5">
-        <PulseLogo className="h-[62px] text-text-inverse" />
-        <ScreenTitle size={36} tone="inverse">
-          Insurance only while you&apos;re active.
-        </ScreenTitle>
-        <span className="w-fit rounded-full bg-yellow-400 px-2.5 py-[5px] text-[13px] font-semibold tracking-[0.04em] text-text-primary">
-          COVER ON DEMAND
-        </span>
+        <PulseLogo className="h-[26px] text-text-inverse" />
+        <h1 className="font-title text-[36px] leading-[1.1] font-light tracking-[-0.01em] text-balance text-text-inverse">
+          Insurance only while you&apos;re active
+        </h1>
       </div>
-      <div className="flex min-h-0 flex-1 items-center">
-        <PulseWaves height={170} />
+      <div className="-mx-[30px] flex min-h-0 flex-1 items-center md:mx-0">
+        <WelcomeTrack className="max-h-[400px]" />
       </div>
     </PhoneScreen>
   )

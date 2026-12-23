@@ -2,6 +2,8 @@
 
 Accident insurance you switch on for one workout, sold in 30-minute slots, that switches itself off.
 
+**[Open the prototype](https://pulse-nu-mocha.vercel.app/s/01-1)**
+
 This is **Ellen Damazio's version** of PULSE, a group project by Ellen Damazio, Marta Casal and Nelson Delicado for the Advanced Program in AI for User Experience Design, CMU Portugal Academy (October to December 2026, 9 weeks). It starts from the group's prototype, with its full history, and changes the visual design and the price rule. The group's original stays at [martacasal/cmu-microseguros](https://github.com/martacasal/cmu-microseguros) and [cmu-microseguros.vercel.app](https://cmu-microseguros.vercel.app/s/01-1).
 
 ## What changed in this version
@@ -10,6 +12,7 @@ This is **Ellen Damazio's version** of PULSE, a group project by Ellen Damazio, 
 - **Sport grounds:** each sport has the colour and lines of the place it's played on (grass, track, trail, sea). Timers, the watch and error states stay neutral.
 - **Covered means blue:** while cover is on, the whole screen turns blue, with the time left in a white ring.
 - **Price rule:** no 1 hour minimum and no €2.50 floor. Cover is sold in 30-minute slots up to 4 hours and paid up front. The first 30 minutes are always charged; unused minutes after that come back as credit, with no expiry date. Credit from a session with a claim is on hold until the decision.
+- **Welcome:** a runner going round a track, in a loop (still when the device asks for reduced motion), and the promise in a light title.
 - **New screens:** Credit (04.4), paying with credit alone (07.1 skips the method and MB WAY), and the full watch flow (08.5).
 - **Same flow:** sign-up, consents and the account still come before paying, as in the group's product.
 
