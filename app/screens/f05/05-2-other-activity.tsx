@@ -164,7 +164,7 @@ export default function OtherActivity() {
               return (
                 <React.Fragment key={s.name}>
                   {header && (
-                    <p className="pt-3 pb-1 text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">{GROUP[fit]}</p>
+                    <p className="pt-3 pb-1 text-[13px] leading-[1.32] font-semibold text-text-secondary">{GROUP[fit]}</p>
                   )}
               <button
                 type="button"

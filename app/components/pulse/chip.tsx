@@ -24,9 +24,9 @@ function Chip({
 }
 
 /**
- * Activity tile · selectable card on Turn on / Price simulator (Running, Football...).
- * `ghost`: not available where the person is, shown as an outline with muted text. Still tappable,
- * so the screen can explain why or let them change place.
+ * Activity · a round icon with its name under it, in a row on Turn on and the Price simulator.
+ * Selected: the circle takes the sport's ground colour. `ghost`: not usual where the person is,
+ * shown as a dashed circle. Still tappable, so the screen can explain why or let them change place.
  */
 function ActivityTile({
   className,
@@ -42,19 +42,21 @@ function ActivityTile({
       aria-pressed={selected}
       data-sport={sport}
       className={cn(
-        "flex h-20 flex-col justify-between rounded-[20px] bg-surface-card p-3.5 text-left text-[14px] font-semibold text-text-primary outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40",
-        "aria-pressed:bg-ground aria-pressed:text-text-primary aria-pressed:hover:brightness-95",
-        ghost && !selected && "border-[1.5px] border-dashed border-border-strong/40 bg-transparent text-text-secondary hover:bg-surface-card/50",
+        "group/act flex w-[54px] flex-col items-center gap-1.5 text-[12px] leading-none font-medium text-text-secondary outline-none aria-pressed:font-semibold aria-pressed:text-text-primary",
         className
       )}
       {...props}
     >
-      {sport ? (
-        <SportIcon name={sport} className={cn("size-6", ghost && !selected && "opacity-50")} />
-      ) : (
-        <span className={cn("size-6 rounded-full bg-surface-muted", selected && "bg-surface-card")} />
-      )}
-      {children}
+      <span
+        className={cn(
+          "flex size-12 items-center justify-center rounded-full bg-surface-card text-text-primary transition-colors group-hover/act:bg-surface-subtle group-focus-visible/act:ring-3 group-focus-visible/act:ring-ring/40",
+          "group-aria-pressed/act:bg-ground",
+          ghost && !selected && "border-[1.5px] border-dashed border-border-strong/50 bg-transparent"
+        )}
+      >
+        {sport ? <SportIcon name={sport} className={cn("size-[22px]", ghost && !selected && "opacity-50")} /> : null}
+      </span>
+      <span className="max-w-full truncate">{children}</span>
     </button>
   )
 }

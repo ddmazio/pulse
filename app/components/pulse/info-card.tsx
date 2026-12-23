@@ -61,7 +61,7 @@ function InfoCard({
   const sub = subText(v)
   const body = (
     <>
-      {overline && <span className={cn("text-[13px] font-semibold tracking-[0.06em] uppercase", sub)}>{overline}</span>}
+      {overline && <span className={cn("text-[13px] font-semibold", sub)}>{overline}</span>}
       {title && (
         <span className="leading-[1.2] font-semibold tracking-[-0.015em]" style={{ fontSize: titleSize }}>
           {title}

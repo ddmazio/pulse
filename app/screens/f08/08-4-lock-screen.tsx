@@ -11,7 +11,7 @@ import { href } from "../types"
 export default function LockScreen() {
   const n = useSessionNumbers()
   const overline =
-    "text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-inverse-muted"
+    "text-[11px] leading-[1.32] font-semibold text-text-inverse-muted"
   return (
     <PhoneScreen
       tone="inverse"
@@ -39,7 +39,7 @@ export default function LockScreen() {
 
       {!n.active && (
         <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-inverse-raised p-[18px]">
-          <p className={overline}>PULSE AT YOUR SPOT</p>
+          <p className={overline}>PULSE at your spot</p>
           <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-info p-[18px] leading-[1.32] text-text-primary">
             <p className="text-[17px] font-semibold">
               <PlanSummary part="activity" />, as usual?
@@ -71,13 +71,13 @@ export default function LockScreen() {
             href={href("08-1")}
             className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] transition-opacity hover:opacity-90"
           >
-            <p className={overline}>PULSE LIVE ACTIVITY</p>
+            <p className={overline}>PULSE live activity</p>
             <p className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">
               {n.time}
             </p>
             <p className="flex items-center gap-1.5 text-[14px] leading-[1.32] font-medium text-text-inverse-muted">
               <span className="size-2 rounded-full bg-periwinkle-200" />
-              Covered, {n.spentLabel} so far. SOS in 1 tap.
+              Covered, {n.endNowLabel} so far. SOS in 1 tap.
             </p>
           </Link>
 

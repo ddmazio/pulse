@@ -88,7 +88,7 @@ export function StatCard({
         className
       )}
     >
-      {overline && <p className={cn("text-[13px] leading-[1.32] font-semibold tracking-[0.06em] uppercase", sub)}>{overline}</p>}
+      {overline && <p className={cn("text-[13px] leading-[1.32] font-semibold", sub)}>{overline}</p>}
       <p className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em]">{value}</p>
       {caption && <p className={cn("text-[14px] leading-[1.32] font-medium", sub)}>{caption}</p>}
     </div>

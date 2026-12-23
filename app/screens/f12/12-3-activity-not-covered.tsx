@@ -21,7 +21,7 @@ export default function ActivityNotCovered() {
       primary={{ label: "Let me know when it's covered", href: href("05-2") }}
       secondary={{ label: "Choose another activity", href: href("05-2") }}
     >
-      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">HOW ABOUT ONE OF THESE?</p>
+      <p className="text-[13px] leading-[1.32] font-semibold text-text-secondary">How about one of these?</p>
       <div className="flex flex-wrap gap-2">
         {SUGGESTIONS.map((s) => (
           <Chip key={s} selected={picked === s} onClick={() => setPicked(picked === s ? null : s)}>

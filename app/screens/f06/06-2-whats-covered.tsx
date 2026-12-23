@@ -40,7 +40,7 @@ export default function WhatsCovered() {
           Damage or theft of your {gearName(session.activity)} during the activity, up to {eur(gearCoveredValue(gearId))}.
         </CoverItem>
       )}
-      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">Not covered</p>
+      <p className="text-[13px] leading-[1.32] font-semibold text-text-secondary">Not covered</p>
       <div className="flex gap-2">
         <CoverItem covered={false} title="Outside your slot" className="min-h-[120px] flex-1">
           <span suppressHydrationWarning>before {hhmm(start)} or after {hhmm(end)}</span>

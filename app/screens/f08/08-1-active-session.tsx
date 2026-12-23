@@ -45,7 +45,7 @@ export default function ActiveSession() {
           <SmallTitle muted={`of ${n.paidLabel} paid`}>{n.endNowLabel} if you end now</SmallTitle>
         </div>
         <div className="flex flex-col items-center gap-3">
-          <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND BY</p>
+          <p className="text-[13px] leading-[1.32] font-semibold text-text-secondary">Extend by</p>
           <div className="flex flex-wrap justify-center gap-2">
             {EXTEND_OPTIONS.map((o) => (
               <Chip key={o.label} selected={extend === o.minutes} onClick={() => setExtend(o.minutes)}>

@@ -12,12 +12,12 @@ export default function Watch() {
     <PhoneScreen header={false} logo={false} className="bg-surface-muted" contentClassName="pt-3">
       <div aria-hidden className="h-[30px] shrink-0" />
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-info p-[18px] text-text-primary">
-        <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary-on-info">PULSE WATCH</p>
+        <p className="text-[11px] leading-[1.32] font-semibold text-text-secondary-on-info">PULSE watch</p>
         <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-text-primary tabular-nums">{n.time}</p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">Covered until {n.end}. Hold for SOS.</p>
       </div>
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-warning p-[18px] leading-[1.32]">
-        <p className="text-[11px] font-semibold tracking-[0.06em] text-gray-700">FALL DETECTED?</p>
+        <p className="text-[11px] font-semibold text-gray-700">Fall detected?</p>
         <p className="text-[20px] font-semibold">Are you OK?</p>
         <p className="text-[14px] font-medium text-gray-700">We&apos;ll alert your contact in 30 s if you don&apos;t answer.</p>
       </div>

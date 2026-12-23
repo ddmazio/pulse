@@ -19,7 +19,7 @@ export default function PaymentDeclined() {
       secondaryKind="secondary"
     >
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-info p-[18px]">
-        <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary-on-info">QUOTE SAVED</p>
+        <p className="text-[13px] leading-[1.32] font-semibold text-text-secondary-on-info">Quote saved</p>
         <p className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em] text-text-primary"><SavedQuote /></p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">at the same price</p>
       </div>

@@ -23,7 +23,7 @@ export default function TalkToAPerson() {
         href={href("13-4")}
         className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] leading-[1.32] text-text-inverse transition-opacity hover:opacity-90"
       >
-        <span className="text-[13px] font-semibold tracking-[0.06em] text-text-inverse-muted">CHAT</span>
+        <span className="text-[13px] font-semibold text-text-inverse-muted">Chat</span>
         <span className="text-[20px] font-semibold">Now</span>
         <span className="text-[14px] font-medium text-text-inverse-muted">
           Estimated wait: about 4 min. They&apos;ll see your chat.
@@ -33,12 +33,12 @@ export default function TalkToAPerson() {
         href={href("13-5")}
         className="flex flex-col gap-1.5 rounded-[28px] bg-surface-card p-[18px] leading-[1.32] transition-colors hover:bg-surface-subtle"
       >
-        <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary">CALL</span>
+        <span className="text-[13px] font-semibold text-text-secondary">Call</span>
         <span className="text-[20px] font-semibold">We&apos;ll call you</span>
         <span className="text-[14px] font-medium text-text-secondary">Pick a time that suits you.</span>
       </Link>
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-muted p-[18px] leading-[1.32]">
-        <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary">EMAIL</span>
+        <span className="text-[13px] font-semibold text-text-secondary">Email</span>
         <span className="text-[20px] font-semibold">Written reply</span>
         <span className="text-[14px] font-medium text-text-secondary">Within 24 h on weekdays.</span>
       </div>

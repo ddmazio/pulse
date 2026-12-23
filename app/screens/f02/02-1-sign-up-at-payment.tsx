@@ -75,7 +75,7 @@ function SignUpAtPaymentForm() {
         )
       }
     >
-      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">
+      <p className="text-[13px] leading-[1.32] font-semibold text-text-secondary">
         {activityLabel(session).toUpperCase()}, {duration(session.durationMin).toUpperCase()}
         {session.gear && q.breakdown.find((r) => r.key === "gear")!.amount > 0 ? ", WITH GEAR" : ""}
       </p>

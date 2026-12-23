@@ -6,7 +6,7 @@ import { href } from "../types"
 import { BackButton } from "../trail"
 import {ChipChoice } from "../f11/_parts"
 
-const label = "text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase"
+const label = "text-[13px] leading-[1.32] font-semibold text-text-secondary"
 
 /** 13.5 Schedule a call · Figma 254:3916 */
 export default function ScheduleACall() {

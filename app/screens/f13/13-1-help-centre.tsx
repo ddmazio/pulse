@@ -55,7 +55,7 @@ export default function HelpCentre() {
           <span className="text-[13px] font-medium text-text-secondary">weekdays, 9:00–19:00</span>
         </Link>
       </div>
-      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">Frequent questions</p>
+      <p className="text-[13px] leading-[1.32] font-semibold text-text-secondary">Frequent questions</p>
       <div className="flex flex-col rounded-[28px] bg-surface-card px-4 py-1">
         {FAQ.map((q, i) => (
           <Link
