@@ -42,8 +42,9 @@ export default function Welcome() {
           Insurance only while you&apos;re active
         </h1>
       </div>
-      <div className="-mx-[30px] flex min-h-0 flex-1 items-center md:mx-0">
-        <WelcomeTrack className="max-h-[400px]" />
+      {/* the track starts at the screen's left edge, like in Figma, and ends 50px from the right */}
+      <div className="-ml-[30px] flex min-h-0 flex-1 items-center py-6 md:ml-0">
+        <WelcomeTrack />
       </div>
     </PhoneScreen>
   )

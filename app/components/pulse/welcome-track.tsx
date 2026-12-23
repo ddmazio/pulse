@@ -14,7 +14,7 @@ const SEGMENT = 420 // of 1000
 
 function WelcomeTrack({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 240 370 360" fill="none" aria-hidden className={cn("w-full overflow-visible", className)}>
+    <svg width={390} height={360} viewBox="0 240 390 360" fill="none" aria-hidden className={cn("shrink-0 overflow-visible", className)}>
       {LANES.map((r) => (
         <path key={r} d={lane(r)} stroke="white" strokeOpacity={0.3} strokeWidth={2} />
       ))}
