@@ -1,20 +1,20 @@
-# PULSE, redesigned
+# PULSE
 
 Accident insurance you switch on for one workout, sold in 30-minute slots, that switches itself off.
 
 **[Open the prototype](https://pulse-nu-mocha.vercel.app/s/01-1)**
 
-This is **Ellen Damazio's version** of PULSE, a group project by Ellen Damazio, Marta Casal and Nelson Delicado for the Advanced Program in AI for User Experience Design, CMU Portugal Academy (October to December 2026, 9 weeks). It starts from the group's prototype, with its full history, and changes the visual design and the price rule. The group's original stays at [martacasal/cmu-microseguros](https://github.com/martacasal/cmu-microseguros) and [cmu-microseguros.vercel.app](https://cmu-microseguros.vercel.app/s/01-1).
+A group project by Ellen Damazio, Marta Casal and Nelson Delicado for the Advanced Program in AI for User Experience Design, CMU Portugal Academy (October to December 2026).
 
-## What changed in this version
+## How it works
 
-- **Look:** colours, layout and components from the redesign in Figma ([Wireframes, page NEW](https://www.figma.com/design/warsHXGqZvbd8FkGduFS7l/Wireframes?node-id=36-536)). The type stays the group's: Geist for text, GCMOX for titles.
-- **Sport grounds:** each sport has the colour and lines of the place it's played on (grass, track, trail, sea). Timers, the watch and error states stay neutral.
-- **Covered means blue:** while cover is on, the whole screen turns blue, with the time left in a white ring.
-- **Price rule:** no 1 hour minimum and no €2.50 floor. Cover is sold in 30-minute slots up to 4 hours and paid up front. The first 30 minutes are always charged; unused minutes after that come back as credit, with no expiry date. Credit from a session with a claim is on hold until the decision.
-- **Welcome:** a runner going round a track, in a loop (still when the device asks for reduced motion), and the promise in a light title.
-- **New screens:** Credit (04.4), paying with credit alone (07.1 skips the method and MB WAY), and the full watch flow (08.5).
-- **Same flow:** sign-up, consents and the account still come before paying, as in the group's product.
+- **The price comes first.** Pick a sport and a time and see the most you can pay, before creating an account.
+- **30-minute slots, up to 4 hours, paid up front.** The first 30 minutes are always charged. Unused minutes after that come back as credit, with no expiry date. Credit from a session with a claim is on hold until the decision.
+- **Covered means blue.** While cover is on, the whole screen turns blue, with the time left in a white ring and SOS always in reach.
+- **Each sport has its own ground.** The colour and lines of the place it's played on: grass, track, trail, sea. Timers, the watch and error states stay neutral.
+- **On the wrist too.** The watch flow (08.5) covers a whole session, from choosing the activity to the summary.
+
+The design lives in [Figma](https://www.figma.com/design/warsHXGqZvbd8FkGduFS7l/PULSE?node-id=36-536). Text is set in Geist, titles in GCMOX.
 
 ## What's in this repo
 
@@ -24,7 +24,7 @@ This is **Ellen Damazio's version** of PULSE, a group project by Ellen Damazio, 
 | [`Vault/`](Vault/) | Obsidian vault for the design process: specs (design system tokens, information architecture, product requirements), proofs of concept, the AI agents' rules and the handoff specs. |
 | [`Proto-personas/`](Proto-personas/) | Earlier research phase: synthetic personas, journeys, pain points and survey results, in European Portuguese. A second Next.js app, published at [martacasal.github.io/cmu-microseguros](https://martacasal.github.io/cmu-microseguros/). |
 | [`my-labs/`](my-labs/) | Personal class lab exercises, one folder per person (`ellen/`, `marta/`). Early pricing experiments in Python and HTML. |
-| [`docs/`](docs/) | [How we calculated the price](docs/pricing.md), and the images for this README. |
+| [`docs/`](docs/) | [How we calculated the price](docs/pricing.md). |
 
 ## Run it locally
 
@@ -59,7 +59,7 @@ AI agents work from rules written in this repo, so anyone can read what they are
   - [`ds-linter`](Vault/Skills/Subagents/ds-linter.md): design system tokens.
   - [`ia-auditor`](Vault/Skills/Subagents/ia-auditor.md): information architecture.
   - [`uxai-auditor`](Vault/Skills/Subagents/uxai-auditor.md): UX and human-AI interaction heuristics.
-- **The team decides.** The AI approves nothing. We read the reports and pick what to fix. Example: [PR #32](https://github.com/martacasal/cmu-microseguros/pull/32), a round of UX audit fixes.
+- **The team decides.** The AI approves nothing. We read the reports and pick what to fix.
 
 The shared rules for the vault are in [`Vault/CLAUDE.md`](Vault/CLAUDE.md). Repo guardrails (lint on every edit in `app/`) are in [`.claude/settings.json`](.claude/settings.json).
 
